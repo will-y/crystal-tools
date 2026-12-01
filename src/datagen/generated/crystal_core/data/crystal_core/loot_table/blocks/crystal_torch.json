@@ -3,13 +3,13 @@
   "pools": [
     {
       "condition": {
-        "type": "minecraft:any_of",
-        "terms": {
-          "type": "minecraft:match_block",
-          "blocks": [
-            "crystal_core:crystal_torch",
-            "crystal_core:crystal_wall_torch"
-          ]
+        "type": "minecraft:match_block",
+        "blocks": [
+          "crystal_core:crystal_torch",
+          "crystal_core:crystal_wall_torch"
+        ],
+        "state": {
+          "drop_item": "true"
         }
       },
       "entries": [

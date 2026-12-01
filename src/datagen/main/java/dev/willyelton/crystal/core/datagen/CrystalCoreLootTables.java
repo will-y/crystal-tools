@@ -1,8 +1,10 @@
 package dev.willyelton.crystal.core.datagen;
 
 import dev.willyelton.crystal.core.Registration;
+import dev.willyelton.crystal.core.common.block.entity.CrystalTorch;
 import dev.willyelton.crystal.core.utils.constants.ApiConstants;
 import net.minecraft.advancements.predicates.BlockPredicate;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.data.loot.packs.VanillaBlockLoot;
@@ -10,7 +12,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
@@ -43,9 +44,8 @@ public class CrystalCoreLootTables extends VanillaBlockLoot {
     private void createTorchTable(Block block) {
         LootPool.Builder builder = LootPool.lootPool()
                 .setRolls(ContextIntProviders.exactly(1))
-                .when(AnyOfCondition.anyOf(
-                        MatchBlock.blockMatches(BlockPredicate.Builder.block().of(this.blocks, block, Registration.CRYSTAL_WALL_TORCH.get()))
-                ))
+                .when(MatchBlock.blockMatches(BlockPredicate.Builder.block().of(this.blocks, block, Registration.CRYSTAL_WALL_TORCH.get())
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CrystalTorch.DROP_ITEM, true))))
                 .add(this.applyExplosionCondition(block, LootItem.lootTableItem(block)));
 
         add(block, LootTable.lootTable().withPool(builder));

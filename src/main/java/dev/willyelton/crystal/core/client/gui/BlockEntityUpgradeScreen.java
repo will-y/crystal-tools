@@ -53,6 +53,7 @@ public class BlockEntityUpgradeScreen extends BaseUpgradeScreen {
     @Override
     protected void addPointsForNode(int pointsToSpend, int nodeId) {
         this.container.addToPoints(nodeId, pointsToSpend);
+        this.container.addSkillPoints(-1);
         ClientPacketDistributor.sendToServer(new BlockSkillPayload(nodeId, key, pointsToSpend, container.getBlockEntity().getBlockPos()));
     }
 

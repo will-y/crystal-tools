@@ -1,4 +1,9 @@
 # Crystal Tools Change Log
+## 26.3.0.0-beta2
+- Fixes crash with the Crystal Furnace and Crystal Generator
+- Fixes UI bug with any block entity skill tree, sometimes you could click on a node with 0 skill points (would not actually go through, just a client issue)
+- Fixes torches placed by tools dropping a torch item
+
 ## 26.3.0.0-beta1
 - Fixes armor item models
 - Armor can now be trimmed
