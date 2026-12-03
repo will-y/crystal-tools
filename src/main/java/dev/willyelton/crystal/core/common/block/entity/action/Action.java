@@ -74,12 +74,7 @@ public abstract class Action {
         return false;
     }
 
-    // TODO
     protected ItemStack getItem() {
-//        if (blockEntity instanceof CrystalPedestalBlockEntity pedestalBlockEntity) {
-//            return pedestalBlockEntity.getStack() == null ? ItemStack.EMPTY : pedestalBlockEntity.getStack();
-//        }
-//
-        return ItemStack.EMPTY;
+        return blockEntity.getItem();
     }
 }

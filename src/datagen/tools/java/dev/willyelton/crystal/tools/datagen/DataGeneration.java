@@ -5,6 +5,8 @@ import dev.willyelton.crystal.tools.CrystalTools;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -39,6 +41,7 @@ public class DataGeneration {
     @SubscribeEvent
     public static void generateRegistryEntries(GatherDataRegistryEntriesEvent event) {
         event.gatherFor(CrystalTools.MODID)
+                .lootTable(new LootTableProvider.SubProviderEntry(CrystalToolsLootTables::new, LootContextParamSets.BLOCK))
                 .recipe(CrystalToolsRecipes::new);
 
         event.gatherFor(CrystalTools.MODID, "minecraft")

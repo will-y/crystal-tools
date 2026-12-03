@@ -1,4 +1,4 @@
-// 26.3	2026-11-21T12:26:12.8616133	Registries for Reloadable (crystal_tools[1]): [crystal_tools]
+// 26.3	2026-12-02T21:47:31.8250416	Registries for Reloadable (crystal_tools[1]): [crystal_tools]
 b13d7f0cf4852938ac3b649471cf82c0933ef5d1 data/crystal_tools/advancement/recipes/combat/crystal_bow.json
 d116d794271eedd7b9c3faa597fa885f131d93b9 data/crystal_tools/advancement/recipes/combat/crystal_spear.json
 f2a07011ea8a919aba645f686d01f555a04d5a62 data/crystal_tools/advancement/recipes/combat/crystal_sword.json
@@ -25,6 +25,11 @@ f4fc3e3069892ac8a918c86e4dbf09cc7810decd data/crystal_tools/advancement/recipes/
 9b36fe8112c99370eccbebdb971eb360a0569c38 data/crystal_tools/advancement/recipes/tools/crystal_shovel.json
 1f55780eb9838cce64da073f80e68b01fdb266ea data/crystal_tools/advancement/recipes/tools/crystal_trident.json
 c957178885aa7af80f83b02807e44e10b8d27c08 data/crystal_tools/advancement/recipes/tools/portable_crystal_generator.json
+c3e7a694b77d134cc5abe72cf031a248c8ee76d7 data/crystal_tools/loot_table/blocks/crystal_furnace.json
+38ab832497dd6c586fe67c9a5b0cfae8270534d0 data/crystal_tools/loot_table/blocks/crystal_generator.json
+494eb2de6a2d0c86f38320d5754317b95f35fc31 data/crystal_tools/loot_table/blocks/crystal_pedestal.json
+95bec0c57012c30f63ffb6a825974bac49903212 data/crystal_tools/loot_table/blocks/crystal_quarry.json
+791ec08768c99003b8edd7dd208a10693a890431 data/crystal_tools/loot_table/blocks/quarry_stabilizer.json
 33974528b822d329fba46db72db46064e3abc17b data/crystal_tools/recipe/crystal_aiot.json
 c4a23ef9f81066273e62bfa3ad4a279054256a62 data/crystal_tools/recipe/crystal_apple.json
 d1d17c21d0878c48f28e8722fd83c5e790ec2acb data/crystal_tools/recipe/crystal_axe.json

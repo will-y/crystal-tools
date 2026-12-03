@@ -11,6 +11,8 @@ import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,6 +57,11 @@ public class ActionBlockEntity extends BlockEntity {
 
         getActions().forEach(action -> action.load(valueInput));
         savedActions.putAll(valueInput.read("savedActions", SAVED_ACTIONS_CODEC).orElse(Map.of()));
+    }
+
+    @Override
+    public void setLevel(Level level) {
+        super.setLevel(level);
         savedActions.forEach((type, parameters) -> {
             Action action = createAction(type, parameters);
             if (action != null) {
@@ -100,6 +107,10 @@ public class ActionBlockEntity extends BlockEntity {
         for (Action action : getActions()) {
             action.collectComponents(components);
         }
+    }
+
+    public ItemStack getItem() {
+        return ItemStack.EMPTY;
     }
 
     public void serverTick(ServerLevel level, BlockPos pos, BlockState state) {

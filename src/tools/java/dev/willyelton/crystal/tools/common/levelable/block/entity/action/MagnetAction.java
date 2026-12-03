@@ -67,7 +67,7 @@ public class MagnetAction extends Action {
                 if (canPickup(pos, itemEntity, stack)) {
                     if (storeItem(level, pos, itemEntity)) {
                         if (stack.isDamageableItem()) {
-                            stack.hurtAndBreak(Mth.ceil(params.durabilityModifier()), (ServerLevel) level, null, item -> {});
+                            stack.hurtAndBreak(Mth.ceil(params.durabilityModifier()), level, null, _ -> {});
                         }
 
                         Levelable levelable = stack.getCapability(dev.willyelton.crystal.core.common.capability.Capabilities.ITEM_SKILL, level.registryAccess());

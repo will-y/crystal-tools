@@ -1,4 +1,13 @@
 # Crystal Tools Change Log
+## 26.3.0.0
+- Fixes a crash with the Portable Generator
+- Multiple fixes with the Crystal Pedestal
+  - Fixes it not working at all when an item is in it
+  - Fixes it not dropping its inventory when broken
+  - Fixes not saving items in its inventory
+  - Fixes missing texture breaking particles
+- Fixes all blocks in Crystal Tools not dropping correctly
+
 ## 26.3.0.0-beta2
 - Fixes crash with the Crystal Furnace and Crystal Generator
 - Fixes UI bug with any block entity skill tree, sometimes you could click on a node with 0 skill points (would not actually go through, just a client issue)

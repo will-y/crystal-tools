@@ -40,7 +40,7 @@ public class CrystalPedestalBlockEntityRenderer implements BlockEntityRenderer<C
     public void extractRenderState(CrystalPedestalBlockEntity blockEntity, PedestalRenderState renderState, float partialTick, Vec3 cameraPos, @Nullable ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, renderState, partialTick, cameraPos, overlay);
 
-        ItemStack stack = blockEntity.getStack();
+        ItemStack stack = blockEntity.getItem();
         if (stack != null && !stack.isEmpty() && blockEntity.hasLevel()) {
             PedestalClientData clientData = blockEntity.getClientData();
 

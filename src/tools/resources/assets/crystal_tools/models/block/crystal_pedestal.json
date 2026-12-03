@@ -4,7 +4,7 @@
 	"texture_size": [32, 32],
 	"textures": {
 		"1": "crystal_tools:block/crystal_pedestal",
-		"particle": "crystal_tools:block/crystal_block"
+		"particle": "crystal_core:block/crystal_block"
 	},
 	"render_type": "minecraft:cutout",
 	"elements": [

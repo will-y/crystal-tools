@@ -5,6 +5,7 @@ import dev.willyelton.crystal.core.common.block.entity.model.ILevelableContainer
 import dev.willyelton.crystal.core.common.capability.Levelable;
 import dev.willyelton.crystal.core.common.compat.curios.CuriosCompatibility;
 import dev.willyelton.crystal.core.common.levelable.LevelableItem;
+import dev.willyelton.crystal.tools.ModRegistration;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.config.CrystalToolsConfig;
 import dev.willyelton.crystal.tools.common.datamap.GeneratorFuelData;
@@ -32,11 +33,9 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.loot.NeoForgeLootContextParams;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
@@ -319,8 +318,8 @@ public class PortableGenerator extends Item implements LevelableItem {
     protected static LootContext getLootContext(ServerLevel level, ItemStack queriedStack) {
         return new LootContext.Builder(
                 new LootParams.Builder(level)
-                        .withOptionalParameter(net.neoforged.neoforge.common.loot.NeoForgeLootContextParams.QUERIED_STACK, queriedStack.isEmpty() ? null : queriedStack)
-                        .create(LootContextParamSets.ENCHANTED_ITEM) // TODO: no idea about this
+                        .withOptionalParameter(NeoForgeLootContextParams.QUERIED_STACK, queriedStack.isEmpty() ? null : queriedStack)
+                        .create(ModRegistration.PORTABLE_GENERATOR_CONTEXT_KEY.get())
         )
                 .create(Optional.empty());
     }

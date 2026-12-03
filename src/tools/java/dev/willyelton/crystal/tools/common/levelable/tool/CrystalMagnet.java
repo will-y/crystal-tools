@@ -1,11 +1,11 @@
 package dev.willyelton.crystal.tools.common.levelable.tool;
 
+import dev.willyelton.crystal.core.utils.ToolUtils;
 import dev.willyelton.crystal.tools.ModRegistration;
 import dev.willyelton.crystal.tools.client.events.RegisterKeyBindingsEvent;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.config.CrystalToolsConfig;
 import dev.willyelton.crystal.tools.common.inventory.container.CrystalMagnetContainerMenu;
-import dev.willyelton.crystal.core.utils.ToolUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;

@@ -1,8 +1,8 @@
 package dev.willyelton.crystal.tools.common.levelable.block.entity;
 
-import dev.willyelton.crystal.tools.ModRegistration;
 import dev.willyelton.crystal.core.common.block.entity.ActionBlockEntity;
 import dev.willyelton.crystal.core.common.block.entity.action.Action;
+import dev.willyelton.crystal.tools.ModRegistration;
 import dev.willyelton.crystal.tools.common.datamap.ActionData;
 import dev.willyelton.crystal.tools.common.datamap.DataMaps;
 import dev.willyelton.crystal.tools.common.inventory.CallbackItemStackHandler;
@@ -16,7 +16,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -28,14 +27,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
-import org.jetbrains.annotations.Nullable;
 
 public class CrystalPedestalBlockEntity extends ActionBlockEntity implements MenuProvider {
     private final PedestalClientData clientData = new PedestalClientData();
     private final ItemStacksResourceHandler catalystHandler;
     private final ItemStacksResourceHandler contentsHandler;
     private final NonNullList<ItemStack> catalystStacks = NonNullList.withSize(1, ItemStack.EMPTY);
-    private final NonNullList<ItemStack> contentsStacks = NonNullList.withSize(27, ItemStack.EMPTY);
 
     public CrystalPedestalBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModRegistration.CRYSTAL_PEDESTAL_BLOCK_ENTITY.get(), pos, blockState);
@@ -46,7 +43,7 @@ public class CrystalPedestalBlockEntity extends ActionBlockEntity implements Men
                 CrystalPedestalBlockEntity.this.setChanged();
             }
         };
-        contentsHandler = new ItemStacksResourceHandler(contentsStacks) {
+        contentsHandler = new ItemStacksResourceHandler(27) {
             @Override
             protected void onContentsChanged(int index, ItemStack previousContents) {
                 CrystalPedestalBlockEntity.this.setChanged();
@@ -85,14 +82,14 @@ public class CrystalPedestalBlockEntity extends ActionBlockEntity implements Men
     protected void loadAdditional(ValueInput valueInput) {
         super.loadAdditional(valueInput);
         valueInput.read("item", ItemStack.OPTIONAL_CODEC).ifPresent(stack -> this.catalystStacks.set(0, stack));
-        ContainerHelper.loadAllItems(valueInput, this.contentsStacks);
+        this.contentsHandler.deserialize(valueInput);
     }
 
     @Override
     protected void saveAdditional(ValueOutput valueOutput) {
         super.saveAdditional(valueOutput);
         this.saveCustomOnly(valueOutput);
-        ContainerHelper.saveAllItems(valueOutput, this.contentsStacks);
+        this.contentsHandler.serialize(valueOutput);
     }
 
     public void clientTick(Level level, BlockPos pos, BlockState state) {
@@ -137,7 +134,8 @@ public class CrystalPedestalBlockEntity extends ActionBlockEntity implements Men
         }
     }
 
-    public @Nullable ItemStack getStack() {
+    @Override
+    public ItemStack getItem() {
         return this.catalystStacks.getFirst();
     }
 
@@ -159,6 +157,6 @@ public class CrystalPedestalBlockEntity extends ActionBlockEntity implements Men
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level == null) return;
         Containers.dropContents(level, pos, catalystStacks);
-        Containers.dropContents(level, pos, contentsStacks);
+        Containers.dropContents(level, pos, contentsHandler.copyToList());
     }
 }

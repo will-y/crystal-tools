@@ -62,6 +62,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.inventory.MenuType;
@@ -80,6 +81,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.common.loot.NeoForgeLootContextParams;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -101,6 +103,7 @@ public class ModRegistration {
     public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, CrystalTools.MODID);
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, CrystalTools.MODID);
     public static final DeferredRegister<ActionType<?, ?>> ACTION_TYPES = DeferredRegister.create(ACTION_TYPE_REGISTRY_KEY, ApiConstants.CORE_MOD_ID);
+    public static final DeferredRegister<ContextKeySet> CONTEXT_KEY_SETS = DeferredRegister.create(Registries.CONTEXT_KEY_SET, CrystalTools.MODID);
 
     // Items
     public static final DeferredHolder<Item, Item> CRYSTAL_UPGRADE_SMITHING_TEMPLATE = ITEMS.registerSimpleItem("crystal_upgrade_smithing_template", () -> new Item.Properties().fireResistant());
@@ -235,6 +238,11 @@ public class ModRegistration {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CrystalQuarryRecipe>> CRYSTAL_QUARRY_RECIPE = RECIPES.register("crystal_quarry_recipe", () -> new RecipeSerializer<>(MapCodec.unit(CrystalQuarryRecipe.INSTANCE), StreamCodec.unit(CrystalQuarryRecipe.INSTANCE)));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CrystalShieldTotemRecipe>> CRYSTAL_SHIELD_TOTEM_RECIPE = RECIPES.register("crystal_shield_totem_recipe", () -> new RecipeSerializer<>(MapCodec.unit(CrystalShieldTotemRecipe.INSTANCE), StreamCodec.unit(CrystalShieldTotemRecipe.INSTANCE)));
 
+    // Context Key Sets
+    public static final DeferredHolder<ContextKeySet, ContextKeySet> PORTABLE_GENERATOR_CONTEXT_KEY = CONTEXT_KEY_SETS.register("portable_generator_context_key_set", () -> new ContextKeySet.Builder()
+            .optional(NeoForgeLootContextParams.QUERIED_STACK)
+            .build());
+
     // Action Types
     public static final DeferredHolder<ActionType<?, ?>, ActionType<BlockBreakAction, ?>> BLOCK_BREAK_ACTION = ACTION_TYPES.register("block_break", () -> new ActionType<>(baseRl("block_break"), BlockBreakAction::new));
     public static final DeferredHolder<ActionType<?, ?>, ActionType<MagnetAction, ?>> MAGNET_ACTION = ACTION_TYPES.register("magnet", () -> new ActionType<>(baseRl("magnet"), MagnetAction::new));
@@ -251,5 +259,7 @@ public class ModRegistration {
         RECIPES.register(modEventBus);
         PARTICLES.register(modEventBus);
         ATTACHMENT_TYPES.register(modEventBus);
+        CONTEXT_KEY_SETS.register(modEventBus);
+        ACTION_TYPES.register(modEventBus);
     }
 }
