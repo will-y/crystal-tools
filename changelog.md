@@ -1,4 +1,7 @@
 # Crystal Tools Change Log
+## 26.4.0.0-beta1
+- Updates to 26.4
+
 ## 26.3.0.0
 - Fixes a crash with the Portable Generator
 - Multiple fixes with the Crystal Pedestal

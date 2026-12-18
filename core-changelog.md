@@ -1,4 +1,7 @@
 # Crystal Core Change Log
+## 26.4.0.0
+- Updates to 26.4
+
 ## 26.3.0.1
 - Adds `FakeUseOnContext`
 - Adds access transformer for UseOnContext
