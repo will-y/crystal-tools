@@ -1,4 +1,8 @@
 # Crystal Tools Change Log
+## 26.2.0.4
+- Fixes furnace fuel not going down
+- Fixes furnace fuel not giving crafting remainders
+
 ## 26.2.0.3
 - Fixes backpack compression and sorting not working
 
