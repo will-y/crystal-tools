@@ -4,9 +4,9 @@ import dev.willyelton.crystal.core.common.inventory.container.EnergyLevelableCon
 import dev.willyelton.crystal.core.utils.constants.ApiConstants;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -27,9 +27,9 @@ public class EnergyBarWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         this.renderEnergyBar(guiGraphics);
-        this.renderTooltip(guiGraphics, mouseX, mouseY);
+        this.renderTooltip(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY());
     }
 
     private void renderTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
@@ -49,7 +49,7 @@ public class EnergyBarWidget extends AbstractWidget {
     private void renderEnergyBar(GuiGraphicsExtractor guiGraphics) {
         float energyProgress = this.menu.getCurrentEnergy() / this.menu.getMaxEnergy();
         int width = (int) (energyProgress * this.width);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX(), this.getY(), ENERGY_TEXTURE_X, ENERGY_TEXTURE_Y, width, this.height, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.getX(), this.getY(), ENERGY_TEXTURE_X, ENERGY_TEXTURE_Y, width, this.height, 256, 256);
     }
 
     @Override

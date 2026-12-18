@@ -1,12 +1,11 @@
 package dev.willyelton.crystal.tools.common.inventory;
 
 import com.google.common.base.Predicates;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.datamap.GeneratorFuelData;
 import dev.willyelton.crystal.core.utils.ItemStackUtils;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemAccessItemHandler;
@@ -24,7 +23,7 @@ public class PortableGeneratorInventory extends ItemAccessItemHandler {
     private @Nullable Level level;
 
     public PortableGeneratorInventory(int size) {
-        super(ItemAccess.forStack(new ItemStack(ModRegistration.PORTABLE_GENERATOR)), net.minecraft.core.component.DataComponents.CONTAINER, Math.min(size, MAX_SIZE));
+        super(ItemAccess.forStack(new ItemStack(Registration.PORTABLE_GENERATOR)), net.minecraft.core.component.DataComponents.CONTAINER, Math.min(size, MAX_SIZE));
         this.generatorStack = ItemStack.EMPTY.copy();
     }
 
@@ -39,7 +38,7 @@ public class PortableGeneratorInventory extends ItemAccessItemHandler {
         if (resource.isEmpty()) {
             return true;
         }
-        boolean canFit = !resource.is(ModRegistration.PORTABLE_GENERATOR) && super.isValid(slot, resource);
+        boolean canFit = !resource.is(Registration.PORTABLE_GENERATOR) && super.isValid(slot, resource);
         if (level == null) return canFit;
 
         return canFit && canBurn(generatorStack, resource.toStack(), level);

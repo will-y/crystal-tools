@@ -103,7 +103,7 @@ public class CrystalPedestalBlock extends BaseEntityBlock {
     protected void openContainer(Level level, BlockPos pos, Player player) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof CrystalPedestalBlockEntity crystalPedestalBlockEntity && player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(crystalPedestalBlockEntity, registryFriendlyByteBuf -> registryFriendlyByteBuf.writeBlockPos(pos));
+            serverPlayer.openMenu(crystalPedestalBlockEntity);
         } else {
             throw new IllegalStateException("Crystal pedestal block doesn't have a block entity!");
         }

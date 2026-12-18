@@ -9,8 +9,11 @@ import dev.willyelton.crystal.core.utils.RegistryUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -32,7 +35,7 @@ import static dev.willyelton.crystal.core.utils.constants.ApiConstants.ACTION_TY
  * Base class for any block entity that supports actions
  */
 // TODO: Should dynamic actions be saved to itemstack? Probably not
-public class ActionBlockEntity extends BlockEntity {
+public abstract class ActionBlockEntity extends BlockEntity implements MenuProvider {
     private static final Codec<Map<Identifier, ActionParameters>> SAVED_ACTIONS_CODEC = Codec.unboundedMap(Identifier.CODEC, ActionParameters.CODEC);
 
     private final Map<Identifier, Action> actions = new HashMap<>();
@@ -107,6 +110,11 @@ public class ActionBlockEntity extends BlockEntity {
         for (Action action : getActions()) {
             action.collectComponents(components);
         }
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(this.getBlockPos());
     }
 
     public ItemStack getItem() {

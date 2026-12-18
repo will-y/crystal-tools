@@ -12,7 +12,6 @@ import dev.willyelton.crystal.core.utils.ArrayUtils;
 import dev.willyelton.crystal.core.utils.NBTUtils;
 import dev.willyelton.crystal.core.utils.TransferUtils;
 import dev.willyelton.crystal.tools.CrystalTools;
-import dev.willyelton.crystal.tools.ModRegistration;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.components.FurnaceData;
 import dev.willyelton.crystal.tools.common.components.FurnaceUpgrades;
@@ -29,8 +28,6 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -64,9 +61,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.*;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.AUTO_BALANCE;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.EXP_BOOST;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.FUEL_EFFICIENCY;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.FUEL_SLOT_BONUS;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.FURNACE_SPEED;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.SAVE_FUEL;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.SLOT_BONUS;
 
-public class CrystalFurnaceBlockEntity extends SideConfigBlockEntity implements MenuProvider, AutoOutputable {
+public class CrystalFurnaceBlockEntity extends SideConfigBlockEntity implements AutoOutputable {
     public static final int[] INPUT_SLOTS = new int[] {0, 1, 2, 3, 4};
     public static final int[] OUTPUT_SLOTS = new int[] {5, 6, 7, 8, 9};
     public static final int[] FUEL_SLOTS = new int[] {10, 11, 12};
@@ -113,7 +116,7 @@ public class CrystalFurnaceBlockEntity extends SideConfigBlockEntity implements 
     private final VariableSizeItemStackHandler outputHandler;
 
     public CrystalFurnaceBlockEntity(BlockPos pos, BlockState state) {
-        super(ModRegistration.CRYSTAL_FURNACE_BLOCK_ENTITY.get(), pos, state);
+        super(dev.willyelton.crystal.tools.Registration.CRYSTAL_FURNACE_BLOCK_ENTITY.get(), pos, state);
 
         fuelEfficiencyAddedTicks = CrystalToolsConfig.FUEL_EFFICIENCY_ADDED_TICKS.get();
         speedUpgradeSubtractTicks = CrystalToolsConfig.SPEED_UPGRADE_SUBTRACT_TICKS.get();
@@ -478,7 +481,7 @@ public class CrystalFurnaceBlockEntity extends SideConfigBlockEntity implements 
                     this.cookingProgress[slotIndex] = 0;
                 }
             } else if (this.cookingProgress[slotIndex] > 0) {
-                this.cookingProgress[slotIndex] = Mth.clamp(this.cookingProgress[slotIndex] - 2, 0, this.cookingTotalTime[slotIndex]);
+                this.cookingProgress[slotIndex] = Math.clamp(this.cookingProgress[slotIndex] - 2, 0, this.cookingTotalTime[slotIndex]);
             }
         }
 

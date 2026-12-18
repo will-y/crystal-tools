@@ -1,8 +1,7 @@
 package dev.willyelton.crystal.tools.common.crafting;
 
 import dev.willyelton.crystal.core.common.datacomponent.DataComponents;
-import dev.willyelton.crystal.tools.ModRegistration;
-import dev.willyelton.crystal.core.Registration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.datacomponent.LevelableBlockEntityData;
 import dev.willyelton.crystal.core.utils.ToolUtils;
 import dev.willyelton.crystal.tools.common.config.CrystalToolsConfig;
@@ -43,7 +42,7 @@ public class CrystalQuarryRecipe extends CrystalToolsRecipe {
 
     @Override
     public ItemStack assemble(CraftingInput input) {
-        ItemStack result = new ItemStack(ModRegistration.CRYSTAL_QUARRY_ITEM);
+        ItemStack result = new ItemStack(Registration.CRYSTAL_QUARRY_ITEM);
 
         ItemStack aiotItem = input.getItem(1, 1);
 
@@ -58,19 +57,19 @@ public class CrystalQuarryRecipe extends CrystalToolsRecipe {
 
     @Override
     public RecipeSerializer<? extends CustomRecipe> getSerializer() {
-        return ModRegistration.CRYSTAL_QUARRY_RECIPE.get();
+        return Registration.CRYSTAL_QUARRY_RECIPE.get();
     }
 
     @Override
     public List<ItemStack> getInputs() {
-        return Stream.of(Registration.CRYSTAL_BLOCK_ITEM.get(), Registration.CRYSTAL.get(), Registration.CRYSTAL_BLOCK_ITEM.get(),
-                Registration.CRYSTAL.get(), ModRegistration.CRYSTAL_AIOT.get(), Registration.CRYSTAL.get(), Items.NETHERITE_INGOT,
+        return Stream.of(dev.willyelton.crystal.core.Registration.CRYSTAL_BLOCK_ITEM.get(), dev.willyelton.crystal.core.Registration.CRYSTAL.get(), dev.willyelton.crystal.core.Registration.CRYSTAL_BLOCK_ITEM.get(),
+                dev.willyelton.crystal.core.Registration.CRYSTAL.get(), Registration.CRYSTAL_AIOT.get(), dev.willyelton.crystal.core.Registration.CRYSTAL.get(), Items.NETHERITE_INGOT,
                 Items.NETHERITE_INGOT, Items.NETHERITE_INGOT).map(ItemStack::new).toList();
     }
 
     @Override
     public ItemStackTemplate getOutput() {
-        ItemStackTemplate output = new ItemStackTemplate(ModRegistration.CRYSTAL_QUARRY_ITEM.get());
+        ItemStackTemplate output = new ItemStackTemplate(Registration.CRYSTAL_QUARRY_ITEM.get());
         DataComponentPatch patch = DataComponentPatch.builder()
                 .set(net.minecraft.core.component.DataComponents.LORE,
                         new ItemLore(List.of(Component.literal(

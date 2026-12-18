@@ -90,7 +90,7 @@ public class ToolUseUtils {
 
             if (level.getBlockState(position).isAir() && state.isFaceSturdy(level, position, direction)) {
                 level.setBlock(position, torchBlockState, 0);
-                level.playSound(context.getPlayer(), position, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(context.getPlayer(), position, SoundEvents.WOOD.placeSound().get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             } else {
                 return InteractionResult.PASS;
             }

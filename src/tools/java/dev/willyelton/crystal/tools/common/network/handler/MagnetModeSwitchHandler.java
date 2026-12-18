@@ -2,7 +2,7 @@ package dev.willyelton.crystal.tools.common.network.handler;
 
 import dev.willyelton.crystal.core.utils.InventoryUtils;
 import dev.willyelton.crystal.core.utils.ItemStackUtils;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.network.data.MagnetModePayload;
 import net.minecraft.network.chat.Component;
@@ -18,10 +18,10 @@ public class MagnetModeSwitchHandler {
 
         ItemStack tool = ItemStackUtils.getHeldLevelableTool(player);
 
-        if (tool.is(ModRegistration.CRYSTAL_MAGNET.get())) {
+        if (tool.is(Registration.CRYSTAL_MAGNET.get())) {
             toggleMagnet(player, tool, payload.hasShiftDown());
         } else {
-            InventoryUtils.findAll(player, stack -> stack.is(ModRegistration.CRYSTAL_MAGNET.get()))
+            InventoryUtils.findAll(player, stack -> stack.is(Registration.CRYSTAL_MAGNET.get()))
                     .forEach(stack -> toggleMagnet(player, stack, payload.hasShiftDown()));
         }
     }

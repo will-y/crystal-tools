@@ -57,7 +57,7 @@ public class SideConfigScreen<T extends BaseContainerMenu & SideConfigContainerM
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         this.extractTransparentBackground(guiGraphics);
         drawTopBar(guiGraphics);
 
@@ -69,7 +69,7 @@ public class SideConfigScreen<T extends BaseContainerMenu & SideConfigContainerM
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, 4210752 + 0xFF000000, false);
     }
 

@@ -1,8 +1,6 @@
 package dev.willyelton.crystal.tools.datagen;
 
-import dev.willyelton.crystal.core.Registration;
-import dev.willyelton.crystal.tools.CrystalTools;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.client.model.property.Disabled;
 import dev.willyelton.crystal.tools.client.model.property.FullCage;
 import dev.willyelton.crystal.tools.client.model.property.Lit;
@@ -31,48 +29,48 @@ import static net.minecraft.client.data.models.ItemModelGenerators.TRIM_PREFIX_H
 
 public class CrystalToolsModels extends ModelProvider {
     public CrystalToolsModels(PackOutput output) {
-        super(output, CrystalTools.MODID);
+        super(output);
     }
 
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         // Items
-        itemModels.generateFlatItem(ModRegistration.CRYSTAL_UPGRADE_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModRegistration.CRYSTAL_APPLE.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModRegistration.CRYSTAL_BACKPACK.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModRegistration.CRYSTAL_COLLAR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(Registration.CRYSTAL_UPGRADE_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(Registration.CRYSTAL_APPLE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(Registration.CRYSTAL_BACKPACK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(Registration.CRYSTAL_COLLAR.get(), ModelTemplates.FLAT_ITEM);
         generateDogCage(itemModels);
         generateCrystalMagnet(itemModels);
 
         // Tools
-        itemModels.generateFlatItem(ModRegistration.CRYSTAL_AIOT.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModRegistration.CRYSTAL_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModRegistration.CRYSTAL_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModRegistration.CRYSTAL_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModRegistration.CRYSTAL_ROCKET.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModRegistration.CRYSTAL_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModRegistration.CRYSTAL_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(Registration.CRYSTAL_AIOT.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(Registration.CRYSTAL_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(Registration.CRYSTAL_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(Registration.CRYSTAL_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(Registration.CRYSTAL_ROCKET.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(Registration.CRYSTAL_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(Registration.CRYSTAL_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         generateCrystalBow(itemModels);
         generateCrystalTrident(itemModels);
-        itemModels.generateFishingRod(ModRegistration.CRYSTAL_FISHING_ROD.get());
-        itemModels.generateSpear(ModRegistration.CRYSTAL_SPEAR.get());
+        itemModels.generateFishingRod(Registration.CRYSTAL_FISHING_ROD.get());
+        itemModels.generateSpear(Registration.CRYSTAL_SPEAR.get());
         generateCrystalShield(itemModels);
         generatePortableGenerator(itemModels);
 
         // Armor
-        generateArmors(itemModels, ModRegistration.CRYSTAL_HELMET.get(), ModRegistration.CRYSTAL_CHESTPLATE.get(), ModRegistration.CRYSTAL_LEGGINGS.get(), ModRegistration.CRYSTAL_BOOTS.get());
-        itemModels.generateFlatItem(ModRegistration.CRYSTAL_ELYTRA.get(), ModelTemplates.FLAT_ITEM);
+        generateArmors(itemModels, Registration.CRYSTAL_HELMET.get(), Registration.CRYSTAL_CHESTPLATE.get(), Registration.CRYSTAL_LEGGINGS.get(), Registration.CRYSTAL_BOOTS.get());
+        itemModels.generateFlatItem(Registration.CRYSTAL_ELYTRA.get(), ModelTemplates.FLAT_ITEM);
 
         // Blocks
-        blockModels.createFurnace(ModRegistration.CRYSTAL_FURNACE.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
-        blockModels.createFlatItemModel(ModRegistration.CRYSTAL_FURNACE_ITEM.get());
-        blockModels.createFurnace(ModRegistration.CRYSTAL_GENERATOR.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
-        blockModels.createFlatItemModel(ModRegistration.CRYSTAL_GENERATOR_ITEM.get());
-        blockModels.createFurnace(ModRegistration.CRYSTAL_QUARRY.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
-        blockModels.createFlatItemModel(ModRegistration.CRYSTAL_QUARRY_ITEM.get());
+        blockModels.createFurnace(Registration.CRYSTAL_FURNACE.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        blockModels.createFlatItemModel(Registration.CRYSTAL_FURNACE_ITEM.get());
+        blockModels.createFurnace(Registration.CRYSTAL_GENERATOR.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        blockModels.createFlatItemModel(Registration.CRYSTAL_GENERATOR_ITEM.get());
+        blockModels.createFurnace(Registration.CRYSTAL_QUARRY.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        blockModels.createFlatItemModel(Registration.CRYSTAL_QUARRY_ITEM.get());
 
-        blockModels.createFlatItemModel(ModRegistration.QUARRY_STABILIZER_ITEM.get());
-        blockModels.createFlatItemModel(ModRegistration.CRYSTAL_PEDESTAL_ITEM.get());
+        blockModels.createFlatItemModel(Registration.QUARRY_STABILIZER_ITEM.get());
+        blockModels.createFlatItemModel(Registration.CRYSTAL_PEDESTAL_ITEM.get());
     }
 
     private void generateArmors(ItemModelGenerators itemModels, Item helmet, Item chestplate, Item leggings, Item boots) {
@@ -87,7 +85,7 @@ public class CrystalToolsModels extends ModelProvider {
     }
 
     private void generateCrystalBow(ItemModelGenerators itemModels) {
-        Item bowItem = ModRegistration.CRYSTAL_BOW.get();
+        Item bowItem = Registration.CRYSTAL_BOW.get();
 
         ItemModel.Unbaked itemmodel$unbaked = ItemModelUtils.plainModel(itemModels.createFlatItemModel(bowItem, CrystalToolsModelTemplates.CRYSTAL_BOW));
         ItemModel.Unbaked itemmodel$unbaked1 = ItemModelUtils.plainModel(itemModels.createFlatItemModel(bowItem, "_pulling_0", ModelTemplates.BOW));
@@ -111,15 +109,15 @@ public class CrystalToolsModels extends ModelProvider {
     }
 
     private void generateCrystalTrident(ItemModelGenerators itemModels) {
-        Item tridentItem = ModRegistration.CRYSTAL_TRIDENT.get();
+        Item tridentItem = Registration.CRYSTAL_TRIDENT.get();
 
         ItemModel.Unbaked itemmodel$unbaked = ItemModelUtils.plainModel(itemModels.createFlatItemModel(tridentItem, ModelTemplates.FLAT_ITEM));
         ItemModel.Unbaked itemmodel$unbaked1 = ItemModelUtils.specialModel(
-                CrystalToolsModelTemplates.CRYSTAL_TRIDENT_IN_HAND.create(tridentItem, TextureMapping.particle(Registration.CRYSTAL_BLOCK.get()), itemModels.modelOutput),
+                CrystalToolsModelTemplates.CRYSTAL_TRIDENT_IN_HAND.create(tridentItem, TextureMapping.particle(dev.willyelton.crystal.core.Registration.CRYSTAL_BLOCK.get()), itemModels.modelOutput),
                 new CrystalTridentSpecialRenderer.Unbaked()
         );
         ItemModel.Unbaked itemmodel$unbaked2 = ItemModelUtils.specialModel(
-                CrystalToolsModelTemplates.CRYSTAL_TRIDENT_THROWING.create(tridentItem, TextureMapping.particle(Registration.CRYSTAL_BLOCK.get()), itemModels.modelOutput),
+                CrystalToolsModelTemplates.CRYSTAL_TRIDENT_THROWING.create(tridentItem, TextureMapping.particle(dev.willyelton.crystal.core.Registration.CRYSTAL_BLOCK.get()), itemModels.modelOutput),
                 new CrystalTridentSpecialRenderer.Unbaked()
         );
         ItemModel.Unbaked itemmodel$unbaked3 = ItemModelUtils.conditional(ItemModelUtils.isUsingItem(), itemmodel$unbaked2, itemmodel$unbaked1);
@@ -127,18 +125,18 @@ public class CrystalToolsModels extends ModelProvider {
     }
 
     private void generateCrystalShield(ItemModelGenerators itemModels) {
-        Item shieldItem = ModRegistration.CRYSTAL_SHIELD.get();
-        ItemModel.Unbaked normal = ItemModelUtils.specialModel(CrystalToolsModelTemplates.CRYSTAL_SHIELD.create(shieldItem, TextureMapping.particle(Registration.CRYSTAL_BLOCK.get()), itemModels.modelOutput),
+        Item shieldItem = Registration.CRYSTAL_SHIELD.get();
+        ItemModel.Unbaked normal = ItemModelUtils.specialModel(CrystalToolsModelTemplates.CRYSTAL_SHIELD.create(shieldItem, TextureMapping.particle(dev.willyelton.crystal.core.Registration.CRYSTAL_BLOCK.get()), itemModels.modelOutput),
                 new CrystalShieldRenderer.Unbaked());
         ItemModel.Unbaked blocking = ItemModelUtils.specialModel(
-                CrystalToolsModelTemplates.CRYSTAL_SHIELD_BLOCKING.create(shieldItem, TextureMapping.particle(Registration.CRYSTAL_BLOCK.get()), itemModels.modelOutput),
+                CrystalToolsModelTemplates.CRYSTAL_SHIELD_BLOCKING.create(shieldItem, TextureMapping.particle(dev.willyelton.crystal.core.Registration.CRYSTAL_BLOCK.get()), itemModels.modelOutput),
                 new CrystalShieldRenderer.Unbaked());
         itemModels.itemModelOutput
                 .accept(shieldItem, ItemModelUtils.conditional(ShieldSpecialRenderer.DEFAULT_TRANSFORMATION, ItemModelUtils.isUsingItem(), blocking, normal));
     }
 
     private void generateCrystalMagnet(ItemModelGenerators itemModels) {
-        Item magnetItem = ModRegistration.CRYSTAL_MAGNET.get();
+        Item magnetItem = Registration.CRYSTAL_MAGNET.get();
         ItemModel.Unbaked enabled = ItemModelUtils.plainModel(itemModels.createFlatItemModel(magnetItem, ModelTemplates.FLAT_ITEM));
         ItemModel.Unbaked disabled = ItemModelUtils.plainModel(itemModels.createFlatItemModel(magnetItem, "_disabled", ModelTemplates.FLAT_ITEM));
 
@@ -150,7 +148,7 @@ public class CrystalToolsModels extends ModelProvider {
     }
 
     private void generatePortableGenerator(ItemModelGenerators itemModels) {
-        Item portableGenerator = ModRegistration.PORTABLE_GENERATOR.get();
+        Item portableGenerator = Registration.PORTABLE_GENERATOR.get();
         ItemModel.Unbaked unLit = ItemModelUtils.plainModel(itemModels.createFlatItemModel(portableGenerator, ModelTemplates.FLAT_HANDHELD_ITEM));
         ItemModel.Unbaked lit = ItemModelUtils.plainModel(itemModels.createFlatItemModel(portableGenerator, "_lit", ModelTemplates.FLAT_HANDHELD_ITEM));
 
@@ -162,7 +160,7 @@ public class CrystalToolsModels extends ModelProvider {
     }
 
     private void generateDogCage(ItemModelGenerators itemModels) {
-        Item portableGenerator = ModRegistration.CRYSTAL_DOG_CAGE.get();
+        Item portableGenerator = Registration.CRYSTAL_DOG_CAGE.get();
         ItemModel.Unbaked empty = ItemModelUtils.plainModel(itemModels.createFlatItemModel(portableGenerator, ModelTemplates.FLAT_HANDHELD_ITEM));
         ItemModel.Unbaked full = ItemModelUtils.plainModel(itemModels.createFlatItemModel(portableGenerator, "_full", ModelTemplates.FLAT_HANDHELD_ITEM));
 
@@ -175,7 +173,7 @@ public class CrystalToolsModels extends ModelProvider {
 
     @Override
     protected Stream<? extends Holder<Block>> getKnownBlocks() {
-        return super.getKnownBlocks().filter(h -> !h.value().equals(ModRegistration.QUARRY_STABILIZER.get()) &&
-                !h.value().equals(ModRegistration.CRYSTAL_PEDESTAL.get()));
+        return super.getKnownBlocks().filter(h -> !h.value().equals(Registration.QUARRY_STABILIZER.get()) &&
+                !h.value().equals(Registration.CRYSTAL_PEDESTAL.get()));
     }
 }

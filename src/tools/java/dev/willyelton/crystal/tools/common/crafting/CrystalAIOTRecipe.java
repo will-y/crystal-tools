@@ -1,6 +1,6 @@
 package dev.willyelton.crystal.tools.common.crafting;
 
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.datacomponent.DataComponents;
 import dev.willyelton.crystal.core.common.levelable.LevelableItem;
 import dev.willyelton.crystal.core.utils.ArrayUtils;
@@ -22,11 +22,11 @@ public class CrystalAIOTRecipe extends CrystalToolsRecipe {
     public static final CrystalAIOTRecipe INSTANCE = new  CrystalAIOTRecipe();
 
     private static final Item[] requiredItems = new Item[] {
-            ModRegistration.CRYSTAL_AXE.get(),
-            ModRegistration.CRYSTAL_PICKAXE.get(),
-            ModRegistration.CRYSTAL_SHOVEL.get(),
-            ModRegistration.CRYSTAL_HOE.get(),
-            ModRegistration.CRYSTAL_SWORD.get(),
+            Registration.CRYSTAL_AXE.get(),
+            Registration.CRYSTAL_PICKAXE.get(),
+            Registration.CRYSTAL_SHOVEL.get(),
+            Registration.CRYSTAL_HOE.get(),
+            Registration.CRYSTAL_SWORD.get(),
             Items.SLIME_BLOCK
     };
 
@@ -61,7 +61,7 @@ public class CrystalAIOTRecipe extends CrystalToolsRecipe {
 
     @Override
     public @NotNull ItemStack assemble(CraftingInput container) {
-        ItemStack result = new ItemStack(ModRegistration.CRYSTAL_AIOT.get());
+        ItemStack result = new ItemStack(Registration.CRYSTAL_AIOT.get());
 
         List<ItemStack> levelableItems = this.getLevelableItems(container);
 
@@ -80,7 +80,7 @@ public class CrystalAIOTRecipe extends CrystalToolsRecipe {
 
     @Override
     public @NotNull RecipeSerializer<? extends CustomRecipe> getSerializer() {
-        return ModRegistration.CRYSTAL_AIOT_RECIPE.get();
+        return Registration.CRYSTAL_AIOT_RECIPE.get();
     }
 
     private List<ItemStack> getLevelableItems(CraftingInput container) {
@@ -104,6 +104,6 @@ public class CrystalAIOTRecipe extends CrystalToolsRecipe {
 
     @Override
     public ItemStackTemplate getOutput() {
-        return new ItemStackTemplate(ModRegistration.CRYSTAL_AIOT.get());
+        return new ItemStackTemplate(Registration.CRYSTAL_AIOT.get());
     }
 }

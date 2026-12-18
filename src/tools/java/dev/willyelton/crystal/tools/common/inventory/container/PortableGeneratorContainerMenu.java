@@ -1,6 +1,6 @@
 package dev.willyelton.crystal.tools.common.inventory.container;
 
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.common.inventory.PortableGeneratorInventory;
 import dev.willyelton.crystal.tools.common.levelable.PortableGenerator;
 import dev.willyelton.crystal.tools.common.levelable.block.entity.CrystalGeneratorBlockEntity;
@@ -33,7 +33,7 @@ public class PortableGeneratorContainerMenu extends AbstractGeneratorContainerMe
     }
 
     public PortableGeneratorContainerMenu(int containerId, Inventory playerInventory, ILevelableContainerData data, ItemStack stack) {
-        super(ModRegistration.PORTABLE_CRYSTAL_GENERATOR_CONTAINER.get(), containerId, playerInventory, data, 8, 137);
+        super(Registration.PORTABLE_CRYSTAL_GENERATOR_CONTAINER.get(), containerId, playerInventory, data, 8, 137);
 
         this.level = playerInventory.player.level();
         this.inventory = PortableGenerator.getInventory(stack, level);
@@ -69,7 +69,7 @@ public class PortableGeneratorContainerMenu extends AbstractGeneratorContainerMe
         for (int i = 0; i < handler.size(); i++) {
             int x = i % SLOTS_PER_ROW;
             int y = i / SLOTS_PER_ROW;
-            this.addSlot(handler, modifier, i, START_X + x * SLOT_SIZE, START_Y + y * SLOT_SIZE);
+            this.addSlot(handler, modifier, i, START_X + x * SLOT_SIZE, START_Y + y * SLOT_SIZE, Slot.Section.CONTAINER);
         }
     }
 

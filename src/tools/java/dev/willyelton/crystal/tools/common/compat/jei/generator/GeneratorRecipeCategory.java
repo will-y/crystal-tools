@@ -4,7 +4,7 @@ import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
 import dev.willyelton.crystal.tools.CrystalTools;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.common.compat.jei.CrystalToolsRecipeTypes;
 import dev.willyelton.crystal.tools.common.config.CrystalToolsConfig;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -28,7 +28,7 @@ public class GeneratorRecipeCategory extends AbstractRecipeCategory<GeneratorRec
 
     public GeneratorRecipeCategory(IGuiHelper guiHelper) {
         super(CrystalToolsRecipeTypes.GENERATOR, Component.translatable("gui.crystal_tools.category.generator"),
-                guiHelper.createDrawableItemLike(ModRegistration.CRYSTAL_GENERATOR_ITEM.get()), 18 + Minecraft.getInstance().font.width("Requires Upgrade: Metal Generator"), 34);
+                guiHelper.createDrawableItemLike(Registration.CRYSTAL_GENERATOR_ITEM.get()), 18 + Minecraft.getInstance().font.width("Requires Upgrade: Metal Generator"), 34);
         this.background = guiHelper.drawableBuilder(TEXTURE, 0, 0, 18, 34)
                 .addPadding(0, 0, 0, 20 + Minecraft.getInstance().font.width("Requires Upgrade: Metal Generator"))
                 .build();

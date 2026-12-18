@@ -1,6 +1,5 @@
 package dev.willyelton.crystal.tools.client.gui;
 
-import dev.willyelton.crystal.tools.CrystalTools;
 import dev.willyelton.crystal.core.client.gui.ContainerSubScreen;
 import dev.willyelton.crystal.core.client.gui.ScrollableContainerScreen;
 import dev.willyelton.crystal.core.client.gui.SubScreenContainerScreen;
@@ -8,13 +7,14 @@ import dev.willyelton.crystal.core.client.gui.UpgradeScreen;
 import dev.willyelton.crystal.core.client.gui.component.ContainerSideButton;
 import dev.willyelton.crystal.core.common.capability.Capabilities;
 import dev.willyelton.crystal.core.common.capability.Levelable;
+import dev.willyelton.crystal.tools.CrystalTools;
 import dev.willyelton.crystal.tools.client.gui.component.backpack.CompressButton;
 import dev.willyelton.crystal.tools.client.gui.component.backpack.SortButton;
 import dev.willyelton.crystal.tools.common.inventory.container.CrystalBackpackContainerMenu;
 import dev.willyelton.crystal.tools.common.levelable.CrystalBackpack;
 import dev.willyelton.crystal.tools.common.network.data.OpenBackpackPayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -61,26 +61,25 @@ public class CrystalBackpackScreen extends ScrollableContainerScreen<CrystalBack
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        this.extractTooltip(guiGraphics, mouseX, mouseY);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         int rowsToDraw = getDisplayRows();
 
         // Backpack top bar
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos, 0, 0, INVENTORY_WIDTH, TOP_BAR_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0, 0, INVENTORY_WIDTH, TOP_BAR_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
 
         for (int row = 0; row < rowsToDraw; row++) {
             // Backpack row
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos + TOP_BAR_HEIGHT + ROW_HEIGHT * row, 0, 222, INVENTORY_WIDTH, ROW_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos + TOP_BAR_HEIGHT + ROW_HEIGHT * row, 0, 222, INVENTORY_WIDTH, ROW_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
         }
 
         // Player inventory
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos + TOP_BAR_HEIGHT + ROW_HEIGHT * rowsToDraw, 0, 125, INVENTORY_WIDTH, INVENTORY_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos + TOP_BAR_HEIGHT + ROW_HEIGHT * rowsToDraw, 0, 125, INVENTORY_WIDTH, INVENTORY_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
     }
 
     public int getDisplayRows() {

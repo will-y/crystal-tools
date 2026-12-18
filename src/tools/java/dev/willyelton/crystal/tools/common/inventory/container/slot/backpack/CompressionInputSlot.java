@@ -1,7 +1,7 @@
 package dev.willyelton.crystal.tools.common.inventory.container.slot.backpack;
 
-import dev.willyelton.crystal.tools.common.inventory.CompressionItemStackHandler;
 import dev.willyelton.crystal.core.common.inventory.container.slot.CrystalSlotItemHandler;
+import dev.willyelton.crystal.tools.common.inventory.CompressionItemStackHandler;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -27,8 +27,9 @@ public class CompressionInputSlot extends CrystalSlotItemHandler {
     private final Level level;
     private final CompressionItemStackHandler compressionHandler;
 
-    public CompressionInputSlot(CompressionItemStackHandler itemHandler, IndexModifier<ItemResource> indexModifier, int index, int x, int y, CompressionOutputSlot outputSlot, Level level) {
-        super(itemHandler, indexModifier, index, x, y);
+    public CompressionInputSlot(CompressionItemStackHandler itemHandler, IndexModifier<ItemResource> indexModifier, int index,
+                                int x, int y, CompressionOutputSlot outputSlot, Level level) {
+        super(itemHandler, indexModifier, index, x, y, Section.CONTAINER);
         this.outputSlot = outputSlot;
         this.level = level;
         this.compressionHandler = itemHandler;

@@ -7,21 +7,21 @@ import com.mojang.brigadier.context.CommandContext;
 import dev.willyelton.crystal.core.common.capability.Capabilities;
 import dev.willyelton.crystal.core.common.capability.Levelable;
 import dev.willyelton.crystal.core.common.datacomponent.DataComponents;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
-import static net.minecraft.server.permissions.Permissions.COMMANDS_MODERATOR;
-
 public class AddPointsCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         LiteralArgumentBuilder<CommandSourceStack> addPointsCommand =
                 Commands.literal("add_points")
-                        .requires((commandSourceStack -> commandSourceStack.permissions().hasPermission(COMMANDS_MODERATOR)))
-                        .then(Commands.argument("points", IntegerArgumentType.integer(1))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_MODERATORS))
+                        .then(Commands.argument("points", IntegerArgument.integer(1))
                                 .executes((commandContext) -> addPointsToTool(commandContext, IntegerArgumentType.getInteger(commandContext, "points"))));
 
         dispatcher.register(addPointsCommand);

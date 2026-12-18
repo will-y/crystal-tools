@@ -1,15 +1,11 @@
 package dev.willyelton.crystal.core.client.gui.component;
 
 import dev.willyelton.crystal.core.utils.Colors;
-import dev.willyelton.crystal.core.utils.constants.ApiConstants;
 import dev.willyelton.crystal.core.utils.XpUtils;
+import dev.willyelton.crystal.core.utils.constants.ApiConstants;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.ActiveTextCollector;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.TextAlignment;
+import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
@@ -32,12 +28,12 @@ public class XpButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         this.extractDefaultSprite(guiGraphics);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getX() + 4, getY() + 5, 0, 0, 9, 9, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, getX() + 4, getY() + 5, 0, 0, 9, 9, 256, 256);
 
         if (this.isHovered) {
-            this.onTooltip.onTooltip(this, guiGraphics, mouseX, mouseY);
+            this.onTooltip.onTooltip(this, guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY());
         }
 
         this.extractDefaultLabel(guiGraphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));

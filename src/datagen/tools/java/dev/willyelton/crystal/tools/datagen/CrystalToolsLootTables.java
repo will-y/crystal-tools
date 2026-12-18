@@ -1,7 +1,7 @@
 package dev.willyelton.crystal.tools.datagen;
 
 import dev.willyelton.crystal.tools.CrystalTools;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,21 +28,21 @@ public class CrystalToolsLootTables extends VanillaBlockLoot {
     @Override
     protected void generate() {
 
-        dropSelf(ModRegistration.QUARRY_STABILIZER.get());
+        dropSelf(Registration.QUARRY_STABILIZER.get());
         // TODO: Need to drop items
-        dropSelf(ModRegistration.CRYSTAL_PEDESTAL.get());
-        createComponentSavingTable(ModRegistration.CRYSTAL_FURNACE.get(),
+        dropSelf(Registration.CRYSTAL_PEDESTAL.get());
+        createComponentSavingTable(Registration.CRYSTAL_FURNACE.get(),
                 DataComponents.FURNACE_DATA.get(),
                 DataComponents.FURNACE_UPGRADES.get(),
                 dev.willyelton.crystal.core.common.datacomponent.DataComponents.LEVELABLE_BLOCK_ENTITY_DATA.get(),
                 net.minecraft.core.component.DataComponents.CONTAINER,
                 dev.willyelton.crystal.core.common.datacomponent.DataComponents.AUTO_OUTPUT.get());
-        createComponentSavingTable(ModRegistration.CRYSTAL_GENERATOR.get(),
+        createComponentSavingTable(Registration.CRYSTAL_GENERATOR.get(),
                 dev.willyelton.crystal.core.common.datacomponent.DataComponents.LEVELABLE_BLOCK_ENTITY_DATA.get(),
                 DataComponents.GENERATOR_DATA.get(),
                 DataComponents.GENERATOR_UPGRADES.get(),
                 net.minecraft.core.component.DataComponents.CONTAINER);
-        createComponentSavingTable(ModRegistration.CRYSTAL_QUARRY.get(),
+        createComponentSavingTable(Registration.CRYSTAL_QUARRY.get(),
                 dev.willyelton.crystal.core.common.datacomponent.DataComponents.LEVELABLE_BLOCK_ENTITY_DATA.get(),
                 net.minecraft.core.component.DataComponents.CONTAINER,
                 DataComponents.QUARRY_BOUNDS.get(),

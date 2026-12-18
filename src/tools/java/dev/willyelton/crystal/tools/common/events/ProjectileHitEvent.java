@@ -32,7 +32,7 @@ public class ProjectileHitEvent {
                         if (event.getProjectile() instanceof AbstractArrow arrow) {
                             float f = (float) arrow.getDeltaMovement().length();
                             // This is how they get damage, ignore crits for now
-                            int damage = Mth.ceil(Mth.clamp((double) f * 2, 0.0D, 2.147483647E9D));
+                            int damage = Mth.ceil(Math.clamp((double) f * 2, 0.0D, 2.147483647E9D));
 
                             if (levelable.allowDamageXp()) {
                                 levelable.addExp(player.level(), player.getOnPos(), player, (float) damage);

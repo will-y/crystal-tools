@@ -2,7 +2,6 @@ package dev.willyelton.crystal.tools.common.entity;
 
 import dev.willyelton.crystal.core.common.capability.Capabilities;
 import dev.willyelton.crystal.core.common.capability.LevelableStack;
-import dev.willyelton.crystal.tools.ModRegistration;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.config.CrystalToolsConfig;
 import net.minecraft.core.BlockPos;
@@ -30,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
 public class CrystalTridentEntity extends ThrownTrident {
     public static final String CRYSTAL_TOOLS_TRIDENT_LIGHTNING_TAG = "crystal_tools.trident.lightning";
 
-    protected ItemStack tridentStack = new ItemStack(ModRegistration.CRYSTAL_TRIDENT.get());
+    protected ItemStack tridentStack = new ItemStack(dev.willyelton.crystal.tools.Registration.CRYSTAL_TRIDENT.get());
     protected boolean dealtDamage;
     protected int clientSideReturnTridentTickCount;
 
@@ -45,7 +44,7 @@ public class CrystalTridentEntity extends ThrownTrident {
 
     @Override
     public EntityType<?> getType() {
-        return ModRegistration.CRYSTAL_TRIDENT_ENTITY.get();
+        return dev.willyelton.crystal.tools.Registration.CRYSTAL_TRIDENT_ENTITY.get();
     }
 
     @Override
@@ -97,7 +96,7 @@ public class CrystalTridentEntity extends ThrownTrident {
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return new ItemStack(ModRegistration.CRYSTAL_TRIDENT.get());
+        return new ItemStack(dev.willyelton.crystal.tools.Registration.CRYSTAL_TRIDENT.get());
     }
 
     @Override

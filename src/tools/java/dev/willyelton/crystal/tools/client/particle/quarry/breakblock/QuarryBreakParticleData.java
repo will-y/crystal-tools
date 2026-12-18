@@ -2,7 +2,7 @@ package dev.willyelton.crystal.tools.client.particle.quarry.breakblock;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
@@ -21,13 +21,13 @@ public record QuarryBreakParticleData(BlockState blockState, BlockPos startPos, 
             ).apply(instance, QuarryBreakParticleData::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, QuarryBreakParticleData> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY), QuarryBreakParticleData::blockState,
+            ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY::byId, Block.BLOCK_STATE_REGISTRY::getId), QuarryBreakParticleData::blockState,
             BlockPos.STREAM_CODEC, QuarryBreakParticleData::startPos,
             BlockPos.STREAM_CODEC, QuarryBreakParticleData::endPos,
             QuarryBreakParticleData::new);
 
     @Override
     public ParticleType<?> getType() {
-        return ModRegistration.QUARRY_BREAK_PARTICLE.get();
+        return Registration.QUARRY_BREAK_PARTICLE.get();
     }
 }

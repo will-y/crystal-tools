@@ -22,8 +22,7 @@ public class InterModSendEvent {
         InterModComms.sendTo(CrystalTools.MODID, ApiConstants.CORE_MOD_ID, InterModConstants.CREATE_CONDITION, WolfCondition::new);
 
         InterModComms.sendTo(CrystalTools.MODID, ApiConstants.CORE_MOD_ID, InterModConstants.REGISTER_SKILL_BLACKLIST, () -> (SkillTreeBlackListRegistry.SkillTreeBlackListPredicate) (stack -> {
-            ResourceKey<Item> key = stack.typeHolder().getKey();
-            if (key == null) return false;
+            ResourceKey<Item> key = stack.typeHolder().key();
             Identifier location = key.identifier();
 
             if ("minecraft".equalsIgnoreCase(location.getNamespace())) {

@@ -1,7 +1,6 @@
 package dev.willyelton.crystal.tools.datagen;
 
 import dev.willyelton.crystal.core.common.tag.CrystalCoreTags;
-import dev.willyelton.crystal.tools.CrystalTools;
 import dev.willyelton.crystal.tools.common.tags.CrystalToolsTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -15,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class CrystalToolsEntityTypeTags extends EntityTypeTagsProvider {
     public CrystalToolsEntityTypeTags(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-        super(output, provider, CrystalTools.MODID);
+        super(output, provider);
     }
 
     @Override

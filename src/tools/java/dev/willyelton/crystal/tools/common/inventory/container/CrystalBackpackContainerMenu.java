@@ -1,29 +1,28 @@
 package dev.willyelton.crystal.tools.common.inventory.container;
 
-import dev.willyelton.crystal.tools.ModRegistration;
 import dev.willyelton.crystal.core.common.inventory.SlotFactory;
 import dev.willyelton.crystal.core.common.inventory.container.BaseContainerMenu;
 import dev.willyelton.crystal.core.common.inventory.container.ScrollableMenu;
+import dev.willyelton.crystal.core.common.inventory.container.SubScreenType;
+import dev.willyelton.crystal.core.common.inventory.container.slot.CrystalSlotItemHandler;
+import dev.willyelton.crystal.core.common.inventory.container.slot.FilterSlot;
+import dev.willyelton.crystal.core.common.inventory.container.slot.ReadOnlySlot;
+import dev.willyelton.crystal.core.common.inventory.container.slot.ScrollableSlot;
+import dev.willyelton.crystal.core.common.inventory.container.subscreen.FilterContainerMenu;
+import dev.willyelton.crystal.core.common.inventory.container.subscreen.FilterMenuContents;
+import dev.willyelton.crystal.core.common.inventory.container.subscreen.SubScreenContainerMenu;
+import dev.willyelton.crystal.core.utils.TransferUtils;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.config.CrystalToolsConfig;
 import dev.willyelton.crystal.tools.common.inventory.CompressionItemStackHandler;
 import dev.willyelton.crystal.tools.common.inventory.CrystalBackpackInventory;
-import dev.willyelton.crystal.core.common.inventory.container.slot.CrystalSlotItemHandler;
-import dev.willyelton.crystal.core.common.inventory.container.slot.ReadOnlySlot;
-import dev.willyelton.crystal.core.common.inventory.container.slot.ScrollableSlot;
-import dev.willyelton.crystal.core.common.inventory.container.slot.FilterSlot;
 import dev.willyelton.crystal.tools.common.inventory.container.slot.backpack.CompressionInputSlot;
 import dev.willyelton.crystal.tools.common.inventory.container.slot.backpack.CompressionOutputSlot;
-import dev.willyelton.crystal.core.common.inventory.container.subscreen.FilterContainerMenu;
-import dev.willyelton.crystal.core.common.inventory.container.subscreen.FilterMenuContents;
-import dev.willyelton.crystal.core.common.inventory.container.subscreen.SubScreenContainerMenu;
-import dev.willyelton.crystal.core.common.inventory.container.SubScreenType;
 import dev.willyelton.crystal.tools.common.levelable.CrystalBackpack;
-import dev.willyelton.crystal.core.utils.TransferUtils;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerInput;
@@ -75,7 +74,7 @@ public class CrystalBackpackContainerMenu extends BaseContainerMenu implements S
 
     // Server constructor
     public CrystalBackpackContainerMenu(int containerId, Inventory playerInventory, ItemStack stack, int slotIndex) {
-        super(ModRegistration.CRYSTAL_BACKPACK_CONTAINER.get(), containerId, playerInventory, null);
+        super(Registration.CRYSTAL_BACKPACK_CONTAINER.get(), containerId, playerInventory, null);
         this.inventory = CrystalBackpack.getInventory(stack);
         this.stack = stack;
         this.player = playerInventory.player;
@@ -102,7 +101,7 @@ public class CrystalBackpackContainerMenu extends BaseContainerMenu implements S
         }
 
         this.addSlotBox(this.inventory, (index, resource, amount) -> inventory.set(this.stack, index, resource, amount),
-                0, START_X, START_Y, SLOTS_PER_ROW, SLOT_SIZE, rowsToDraw, SLOT_SIZE, backpackSlots, ScrollableSlot::new);
+                0, START_X, START_Y, SLOTS_PER_ROW, SLOT_SIZE, rowsToDraw, SLOT_SIZE, backpackSlots, ScrollableSlot::new, Slot.Section.CONTAINER);
     }
 
     private void setUpFilterSlots() {
@@ -110,7 +109,7 @@ public class CrystalBackpackContainerMenu extends BaseContainerMenu implements S
             int filterRows = Math.min(rows, getFilterRows());
             this.addSlotBox(filterMenuContents.getInventory(), TransferUtils.indexModifier(filterMenuContents.getInventory()),
                     0, START_X, START_Y, FILTER_SLOTS_PER_ROW, SLOT_SIZE, filterRows, SLOT_SIZE, filterMenuContents.getFilterSlots(),
-                    FilterSlot::new);
+                    FilterSlot::new, Slot.Section.CONTAINER);
             filterMenuContents.toggleSlots(false);
         }
     }
@@ -214,10 +213,10 @@ public class CrystalBackpackContainerMenu extends BaseContainerMenu implements S
         int index = 0;
         int x = leftCol;
         for (int i = 0 ; i < 9 ; i++) {
-            if (player.getInventory().getItem(index).is(ModRegistration.CRYSTAL_BACKPACK.get())) {
-                addSlot(new ReadOnlySlot(playerInventory, TransferUtils.playerIndexModifier(player.getInventory()), index, x, topRow));
+            if (player.getInventory().getItem(index).is(Registration.CRYSTAL_BACKPACK.get())) {
+                addSlot(new ReadOnlySlot(playerInventory, TransferUtils.playerIndexModifier(player.getInventory()), index, x, topRow, Slot.Section.HOTBAR));
             } else {
-                addSlot(new CrystalSlotItemHandler(playerInventory, TransferUtils.playerIndexModifier(player.getInventory()), index, x, topRow));
+                addSlot(new CrystalSlotItemHandler(playerInventory, TransferUtils.playerIndexModifier(player.getInventory()), index, x, topRow, Slot.Section.HOTBAR));
             }
             x += 18;
             index++;
@@ -267,7 +266,7 @@ public class CrystalBackpackContainerMenu extends BaseContainerMenu implements S
     }
 
     public void sort() {
-        this.inventory.sort(level, CrystalToolsConfig.BACKPACK_SORT_TYPE.get());
+        this.inventory.sort(CrystalToolsConfig.BACKPACK_SORT_TYPE.get());
     }
 
     public int getCompressionRows() {
@@ -316,7 +315,7 @@ public class CrystalBackpackContainerMenu extends BaseContainerMenu implements S
 
     @Override
     public float getScrollForRowIndex(int row) {
-        return Mth.clamp(row / (float) (rows - maxRows), 0.0F, 1.0F);
+        return Math.clamp(row / (float) (rows - maxRows), 0.0F, 1.0F);
     }
 
     @Override

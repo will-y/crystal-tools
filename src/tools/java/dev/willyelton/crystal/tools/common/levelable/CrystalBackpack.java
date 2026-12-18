@@ -2,13 +2,14 @@ package dev.willyelton.crystal.tools.common.levelable;
 
 import dev.willyelton.crystal.core.common.levelable.LevelableItem;
 import dev.willyelton.crystal.tools.CrystalTools;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.capability.Levelable;
 import dev.willyelton.crystal.tools.common.compat.curios.CuriosCompatibility;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.inventory.CrystalBackpackInventory;
 import dev.willyelton.crystal.tools.common.inventory.container.CrystalBackpackContainerMenu;
 import dev.willyelton.crystal.core.utils.InventoryUtils;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -56,11 +57,7 @@ public class CrystalBackpack extends Item implements LevelableItem {
 
     public void openBackpack(ServerPlayer serverPlayer, ItemStack backpackStack, int slotIndex) {
         serverPlayer.openMenu(
-                new CrystalBackpackMenuSupplier(this, backpackStack, slotIndex),
-                friendlyByteBuf -> {
-                    ItemStack.OPTIONAL_STREAM_CODEC.encode(friendlyByteBuf, backpackStack);
-                    friendlyByteBuf.writeInt(slotIndex);
-                });
+                new CrystalBackpackMenuSupplier(this, backpackStack, slotIndex));
     }
 
     @Override
@@ -189,7 +186,7 @@ public class CrystalBackpack extends Item implements LevelableItem {
     }
 
     @Override
-    public boolean canFitInsideContainerItems() {
+    public boolean canFitInsideContainerItems(ItemStack stack) {
         return false;
     }
 
@@ -218,10 +215,16 @@ public class CrystalBackpack extends Item implements LevelableItem {
             // Server side constructor
             return new CrystalBackpackContainerMenu(containerId, playerInventory, stack, slotIndex);
         }
+
+        @Override
+        public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+            ItemStack.OPTIONAL_STREAM_CODEC.encode(buffer, stack);
+            buffer.writeInt(slotIndex);
+        }
     }
 
     public static List<ItemStack> findBackpackStacks(Player player) {
-        return InventoryUtils.findAll(player, stack -> stack.is(ModRegistration.CRYSTAL_BACKPACK.get()));
+        return InventoryUtils.findAll(player, stack -> stack.is(Registration.CRYSTAL_BACKPACK.get()));
     }
 
     public static int findNextBackpackSlot(Player player) {
@@ -233,7 +236,7 @@ public class CrystalBackpack extends Item implements LevelableItem {
         }
 
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-            if (player.getInventory().getItem(i).is(ModRegistration.CRYSTAL_BACKPACK.get())) {
+            if (player.getInventory().getItem(i).is(Registration.CRYSTAL_BACKPACK.get())) {
                 return i;
             }
         }

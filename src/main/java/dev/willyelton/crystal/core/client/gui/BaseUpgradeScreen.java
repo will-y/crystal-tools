@@ -3,7 +3,6 @@ package dev.willyelton.crystal.core.client.gui;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import dev.willyelton.crystal.core.Registration;
 import dev.willyelton.crystal.core.client.gui.component.SkillButton;
@@ -16,19 +15,14 @@ import dev.willyelton.crystal.core.common.skill.SkillData;
 import dev.willyelton.crystal.core.common.skill.SkillPoints;
 import dev.willyelton.crystal.core.common.skill.SkillSubText;
 import dev.willyelton.crystal.core.common.skill.node.SkillDataNode;
-import dev.willyelton.crystal.core.common.skill.requirement.NodeOrSkillDataRequirement;
-import dev.willyelton.crystal.core.common.skill.requirement.NodeSkillDataRequirement;
-import dev.willyelton.crystal.core.common.skill.requirement.NotNodeSkillDataRequirement;
-import dev.willyelton.crystal.core.common.skill.requirement.RequirementType;
-import dev.willyelton.crystal.core.common.skill.requirement.SkillDataNodeRequirement;
-import dev.willyelton.crystal.core.common.skill.requirement.SkillDataRequirement;
-import dev.willyelton.crystal.core.common.skill.requirement.SkillItemRequirement;
+import dev.willyelton.crystal.core.common.skill.requirement.*;
 import dev.willyelton.crystal.core.utils.Colors;
 import dev.willyelton.crystal.core.utils.InventoryUtils;
 import dev.willyelton.crystal.core.utils.ListUtils;
 import dev.willyelton.crystal.core.utils.XpUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.Tooltip;
@@ -37,7 +31,6 @@ import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.network.chat.Component;
@@ -183,7 +176,7 @@ public abstract class BaseUpgradeScreen extends Screen {
     protected abstract void changeClientSkillPoints(int change);
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         this.renderBlockBackground(guiGraphics, backgroundLocation());
 
         drawDependencyLines(guiGraphics);
@@ -191,7 +184,7 @@ public abstract class BaseUpgradeScreen extends Screen {
         guiGraphics.text(font, "Skill Points: " + this.getSkillPoints(), 5, 5, -1);
 
         for (Renderable renderable : this.renderables) {
-            renderable.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            renderable.extractRenderState(guiGraphics);
         }
 
         ANIMATION_COUNTER++;
@@ -214,7 +207,7 @@ public abstract class BaseUpgradeScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         this.extractTransparentBackground(guiGraphics);
     }
 
@@ -439,14 +432,14 @@ public abstract class BaseUpgradeScreen extends Screen {
             }
 
             @Override
-            public RenderPipeline pipeline() {
-                return RenderPipelines.GUI_TEXTURED;
+            public GuiPipeline pipeline() {
+                return GuiPipeline.TEXTURED;
             }
 
             @Override
             public TextureSetup textureSetup() {
                 TextureManager textureManager = Minecraft.getInstance().getTextureManager();
-                return TextureSetup.singleTexture(textureManager.getTexture(DEPENDENCY_LINE_LOCATION).getTextureView(), RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST));
+                return TextureSetup.singleTexture(textureManager.getTexture(DEPENDENCY_LINE_LOCATION).textureView(), RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST));
             }
 
             @Override
@@ -477,7 +470,7 @@ public abstract class BaseUpgradeScreen extends Screen {
             blockResource = Identifier.fromNamespaceAndPath(split[0], "textures/block/" + split[1] + ".png");
         }
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA, blockResource, 0, 0, 0, 0, width, height, 32, 32, Colors.fromRGB(255, 255, 255, (int) (CrystalToolsCoreClientConfig.BACKGROUND_OPACITY.get() * 255)));
+        guiGraphics.blit(GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA, blockResource, 0, 0, 0, 0, width, height, 32, 32, Colors.fromRGB(255, 255, 255, (int) (CrystalToolsCoreClientConfig.BACKGROUND_OPACITY.get() * 255)));
     }
 
     protected int getPointsToSpend(int points, boolean shiftDown, boolean controlDown) {

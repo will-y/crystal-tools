@@ -1,7 +1,7 @@
 package dev.willyelton.crystal.tools.common.events;
 
 import dev.willyelton.crystal.tools.CrystalTools;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.capability.LevelableEntity;
 import dev.willyelton.crystal.tools.common.levelable.MobCaptureTool;
 import net.minecraft.server.level.ServerLevel;
@@ -54,8 +54,8 @@ public class PlayerInteractEntityEvent {
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
 
-        if (stack.is(ModRegistration.CRYSTAL_COLLAR) && entity instanceof Wolf wolf && wolf.isOwnedBy(player)) {
-            entity.setData(ModRegistration.WOLF_COLLAR, true);
+        if (stack.is(Registration.CRYSTAL_COLLAR) && entity instanceof Wolf wolf && wolf.isOwnedBy(player)) {
+            entity.setData(Registration.WOLF_COLLAR, true);
             stack.shrink(1);
 
             event.setCancellationResult(InteractionResult.CONSUME);

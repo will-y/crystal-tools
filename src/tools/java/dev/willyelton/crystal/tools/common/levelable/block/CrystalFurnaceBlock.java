@@ -69,7 +69,7 @@ public class CrystalFurnaceBlock extends BaseEntityBlock implements CrystalTools
     public void openContainer(Level level, BlockPos pos, Player player) {
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof CrystalFurnaceBlockEntity crystalFurnaceBlockEntity && player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(crystalFurnaceBlockEntity, registryFriendlyByteBuf -> registryFriendlyByteBuf.writeBlockPos(pos));
+            serverPlayer.openMenu(crystalFurnaceBlockEntity);
         } else {
             throw new IllegalStateException("Our named container provider is missing!");
         }

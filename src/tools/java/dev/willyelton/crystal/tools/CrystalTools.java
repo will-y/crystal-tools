@@ -21,7 +21,7 @@ public class CrystalTools {
 
     public CrystalTools(IEventBus modEventBus, ModContainer container) {
         // Register everything
-        ModRegistration.init(modEventBus);
+        Registration.init(modEventBus);
 
         // Register configs
         container.registerConfig(ModConfig.Type.LOCAL, CrystalToolsConfig.COMMON_CONFIG, "crystal_tools.toml");

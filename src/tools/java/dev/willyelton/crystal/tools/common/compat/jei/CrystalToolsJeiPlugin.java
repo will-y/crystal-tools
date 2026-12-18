@@ -1,6 +1,6 @@
 package dev.willyelton.crystal.tools.common.compat.jei;
 
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.common.compat.jei.generator.GeneratorRecipe;
 import dev.willyelton.crystal.tools.common.compat.jei.generator.GeneratorRecipeCategory;
 import dev.willyelton.crystal.tools.common.compat.jei.pedestal.PedestalRecipe;
@@ -32,9 +32,9 @@ public class CrystalToolsJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addCraftingStation(RecipeTypes.SMELTING, new ItemStack(ModRegistration.CRYSTAL_FURNACE_ITEM.get()));
-        registration.addCraftingStation(CrystalToolsRecipeTypes.GENERATOR, new ItemStack(ModRegistration.CRYSTAL_GENERATOR.get()));
-        registration.addCraftingStation(CrystalToolsRecipeTypes.PEDESTAL, new ItemStack(ModRegistration.CRYSTAL_PEDESTAL.get()));
+        registration.addCraftingStation(RecipeTypes.SMELTING, new ItemStack(Registration.CRYSTAL_FURNACE_ITEM.get()));
+        registration.addCraftingStation(CrystalToolsRecipeTypes.GENERATOR, new ItemStack(Registration.CRYSTAL_GENERATOR.get()));
+        registration.addCraftingStation(CrystalToolsRecipeTypes.PEDESTAL, new ItemStack(Registration.CRYSTAL_PEDESTAL.get()));
     }
 
     @Override

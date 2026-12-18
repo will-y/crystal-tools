@@ -1,7 +1,7 @@
 package dev.willyelton.crystal.tools.common.inventory.container;
 
 import dev.willyelton.crystal.core.common.datacomponent.DataComponents;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.inventory.container.BaseContainerMenu;
 import dev.willyelton.crystal.core.common.inventory.container.slot.FilterSlot;
 import dev.willyelton.crystal.core.common.inventory.container.subscreen.FilterContainerMenu;
@@ -37,7 +37,7 @@ public class CrystalMagnetContainerMenu extends BaseContainerMenu implements Sub
     }
 
     public CrystalMagnetContainerMenu(int pContainerId, Inventory playerInventory, ItemStack stack, int slotIndex) {
-        super(ModRegistration.CRYSTAL_MAGNET_CONTAINER.get(), pContainerId, playerInventory, null);
+        super(Registration.CRYSTAL_MAGNET_CONTAINER.get(), pContainerId, playerInventory, null);
 
         this.stack = stack;
         this.filterRows = stack.getOrDefault(DataComponents.FILTER_CAPACITY, 0);
@@ -56,7 +56,7 @@ public class CrystalMagnetContainerMenu extends BaseContainerMenu implements Sub
             int filterRows = getFilterRows();
             this.addSlotBox(filterMenuContents.getInventory(), TransferUtils.indexModifier(filterMenuContents.getInventory()),
                     0, START_X, START_Y, FILTER_SLOTS_PER_ROW, SLOT_SIZE, filterRows, SLOT_SIZE, filterMenuContents.getFilterSlots(),
-                    FilterSlot::new);
+                    FilterSlot::new, Slot.Section.CONTAINER);
         }
     }
 

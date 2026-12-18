@@ -1,9 +1,8 @@
 package dev.willyelton.crystal.tools.common.events;
 
-import dev.willyelton.crystal.core.Registration;
 import dev.willyelton.crystal.core.common.skill.attachment.EntitySkillData;
 import dev.willyelton.crystal.core.utils.constants.ApiConstants;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.levelable.MobCaptureTool;
 import dev.willyelton.crystal.tools.utils.constants.EntitySkills;
@@ -40,10 +39,10 @@ public class LivingDeathEvent {
 
     private static boolean reviveEntity(Entity deadEntity) {
         if (deadEntity instanceof LivingEntity livingEntity && livingEntity.level() instanceof ServerLevel serverLevel) {
-            EntitySkillData entitySkillData = livingEntity.getData(Registration.ENTITY_SKILL);
+            EntitySkillData entitySkillData = livingEntity.getData(dev.willyelton.crystal.core.Registration.ENTITY_SKILL);
             if (entitySkillData.hasSkill(EntitySkills.IMMORTALITY)) {
                 livingEntity.setHealth(livingEntity.getMaxHealth() / 2);
-                ItemStack cageItem = new ItemStack(ModRegistration.CRYSTAL_DOG_CAGE);
+                ItemStack cageItem = new ItemStack(Registration.CRYSTAL_DOG_CAGE);
                 MobCaptureTool mobCaptureTool = (MobCaptureTool) cageItem.getItem();
                 mobCaptureTool.captureMob(cageItem, serverLevel, null, livingEntity, true);
                 cageItem.set(DataComponents.BREAK_CAGE_ON_USE, true);

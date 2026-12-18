@@ -16,16 +16,16 @@ public abstract class CrystalToolsButton extends Button {
     }
 
     @Override
-    public void extractContents(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(@NotNull GuiGraphicsExtractor guiGraphics) {
         Minecraft minecraft = Minecraft.getInstance();
         Font font = minecraft.font;
-        int textureY = this.getTextureY(this.isHoveredOrFocused());
+        int textureY = this.getTextureY(this.isHighlighted());
         this.blitButton(guiGraphics, textureY);
         int j = getFGColor();
         this.drawButtonText(guiGraphics, font, j);
 
         if (this.isHovered()) {
-            this.onTooltip.onTooltip(this, guiGraphics, mouseX, mouseY);
+            this.onTooltip.onTooltip(this, guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY());
         }
     }
 

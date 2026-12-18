@@ -5,12 +5,11 @@ import dev.willyelton.crystal.core.common.network.payload.ContainerRowsPayload;
 import dev.willyelton.crystal.core.common.network.payload.ScrollPayload;
 import dev.willyelton.crystal.core.utils.constants.ApiConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -40,9 +39,8 @@ public abstract class ScrollableContainerScreen<T extends AbstractContainerMenu 
 
     @Override
     protected void init() {
-        super.init();
-        // Might need to go in resize
         this.menu.setMaxRows(getMaxDisplayRows());
+        super.init();
         ClientPacketDistributor.sendToServer(new ContainerRowsPayload(getMaxDisplayRows()));
 
         // Previously was in resize:
@@ -79,7 +77,7 @@ public abstract class ScrollableContainerScreen<T extends AbstractContainerMenu 
         if (!this.canScroll()) {
             return false;
         } else {
-            currentRow = Mth.clamp(currentRow - (int) scrollY, 0, this.menu.getRows() - this.getMaxDisplayRows());
+            currentRow = Math.clamp(currentRow - (int) scrollY, 0, this.menu.getRows() - this.getMaxDisplayRows());
             this.scrollOffset = this.menu.getScrollForRowIndex(currentRow);
             ClientPacketDistributor.sendToServer(new ScrollPayload(currentRow));
             return true;
@@ -92,7 +90,7 @@ public abstract class ScrollableContainerScreen<T extends AbstractContainerMenu 
             int scrollTop = topPos + scrollY;
             int scrollBottom = scrollTop + scrollHeight;
             this.scrollOffset = ((float) event.y() - (float) scrollTop - HANDLE_HEIGHT / 2.0F) / ((float) (scrollBottom - scrollTop - HANDLE_HEIGHT));
-            this.scrollOffset = Mth.clamp(this.scrollOffset, 0.0F, 1.0F);
+            this.scrollOffset = Math.clamp(this.scrollOffset, 0.0F, 1.0F);
             int i = this.menu.getRowIndexForScroll(this.scrollOffset);
             if (i != currentRow) {
                 currentRow = i;
@@ -105,35 +103,35 @@ public abstract class ScrollableContainerScreen<T extends AbstractContainerMenu 
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         if (this.canScroll()) {
             int scrollXActual = leftPos + scrollX;
             int scrollYActual = topPos + scrollY;
             int scrollYEnd = scrollYActual + scrollHeight;
 
             // Draw top
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, scrollXActual, topPos, 0, 0, SCROLL_WIDTH + 7, scrollY, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, scrollXActual, topPos, 0, 0, SCROLL_WIDTH + 7, scrollY, 256, 256);
 
             int heightDrawn = 1;
 
             // Top Pixel
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, scrollXActual, scrollYActual, SCROLL_WIDTH + 7, 0, SCROLL_WIDTH + 7, 1, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, scrollXActual, scrollYActual, SCROLL_WIDTH + 7, 0, SCROLL_WIDTH + 7, 1, 256, 256);
 
             while (heightDrawn < scrollHeight - 254) {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, scrollXActual, scrollYActual + heightDrawn, SCROLL_WIDTH + 7, 1, SCROLL_WIDTH + 7, 254, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, scrollXActual, scrollYActual + heightDrawn, SCROLL_WIDTH + 7, 1, SCROLL_WIDTH + 7, 254, 256, 256);
                 heightDrawn += 254;
             }
 
             int remainingHeight = scrollHeight - heightDrawn;
 
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, scrollXActual, scrollYActual + heightDrawn, SCROLL_WIDTH + 7, 256 - remainingHeight, SCROLL_WIDTH + 7, remainingHeight, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, scrollXActual, scrollYActual + heightDrawn, SCROLL_WIDTH + 7, 256 - remainingHeight, SCROLL_WIDTH + 7, remainingHeight, 256, 256);
 
             // Draw bottom
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, scrollXActual, scrollYActual + scrollHeight, 0, 251, SCROLL_WIDTH + 7, 5, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, scrollXActual, scrollYActual + scrollHeight, 0, 251, SCROLL_WIDTH + 7, 5, 256, 256);
 
             // Draw handle
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, scrollXActual + 1, scrollYActual + 1 + (int) ((float) (scrollYEnd - scrollYActual - 17) * scrollOffset), (SCROLL_WIDTH + 7) * 2, 0, HANDLE_WIDTH, HANDLE_HEIGHT, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, scrollXActual + 1, scrollYActual + 1 + (int) ((float) (scrollYEnd - scrollYActual - 17) * scrollOffset), (SCROLL_WIDTH + 7) * 2, 0, HANDLE_WIDTH, HANDLE_HEIGHT, 256, 256);
         }
     }
 

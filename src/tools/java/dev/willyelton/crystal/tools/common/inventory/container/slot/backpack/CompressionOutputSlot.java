@@ -10,8 +10,9 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 public class CompressionOutputSlot extends CrystalSlotItemHandler {
     private CompressionInputSlot inputSlot;
 
-    public CompressionOutputSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier, int index, int xPosition, int yPosition) {
-        super(handler, indexModifier, index, xPosition, yPosition);
+    public CompressionOutputSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier,
+                                 int index, int xPosition, int yPosition) {
+        super(handler, indexModifier, index, xPosition, yPosition, Section.CONTAINER);
     }
 
     @Override

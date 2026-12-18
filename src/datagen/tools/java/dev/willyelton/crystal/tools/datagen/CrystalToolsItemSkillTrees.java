@@ -3,7 +3,7 @@ package dev.willyelton.crystal.tools.datagen;
 import dev.willyelton.crystal.core.common.event.DatapackRegistryEvents;
 import dev.willyelton.crystal.core.common.skill.SkillData;
 import dev.willyelton.crystal.core.utils.constants.SkillTreeDescriptions;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import net.minecraft.core.Holder;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -41,57 +41,57 @@ public class CrystalToolsItemSkillTrees {
     public void registerSkillTrees() {
         // Basic Mining Tools
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_PICKAXE.getId()), basicMiningTool("Pickaxe"));
+                Registration.CRYSTAL_PICKAXE.getId()), basicMiningTool("Pickaxe"));
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_HOE.getId()), basicMiningTool("Hoe"));
+                Registration.CRYSTAL_HOE.getId()), basicMiningTool("Hoe"));
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_SHOVEL.getId()), basicMiningTool("Shovel"));
+                Registration.CRYSTAL_SHOVEL.getId()), basicMiningTool("Shovel"));
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_AXE.getId()), basicMiningTool("Axe"));
+                Registration.CRYSTAL_AXE.getId()), basicMiningTool("Axe"));
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_AIOT.getId()), aiot());
+                Registration.CRYSTAL_AIOT.getId()), aiot());
 
         // Other Tools
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_FISHING_ROD.getId()), fishingRod());
+                Registration.CRYSTAL_FISHING_ROD.getId()), fishingRod());
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_SHIELD.getId()), shield());
+                Registration.CRYSTAL_SHIELD.getId()), shield());
 
         // Weapons
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_SWORD.getId()), sword());
+                Registration.CRYSTAL_SWORD.getId()), sword());
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_BOW.getId()), bow());
+                Registration.CRYSTAL_BOW.getId()), bow());
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_TRIDENT.getId()), trident());
+                Registration.CRYSTAL_TRIDENT.getId()), trident());
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_SPEAR.getId()), spear());
+                Registration.CRYSTAL_SPEAR.getId()), spear());
 
         // Food
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_APPLE.getId()), food("Apple"));
+                Registration.CRYSTAL_APPLE.getId()), food("Apple"));
 
         // Armor
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_HELMET.getId()), helmet());
+                Registration.CRYSTAL_HELMET.getId()), helmet());
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_CHESTPLATE.getId()), chestplate(false));
+                Registration.CRYSTAL_CHESTPLATE.getId()), chestplate(false));
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_LEGGINGS.getId()), leggings());
+                Registration.CRYSTAL_LEGGINGS.getId()), leggings());
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_BOOTS.getId()), boots());
+                Registration.CRYSTAL_BOOTS.getId()), boots());
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_ELYTRA.getId()), chestplate(true));
+                Registration.CRYSTAL_ELYTRA.getId()), chestplate(true));
 
         // Misc
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_ROCKET.getId()), rocket());
+                Registration.CRYSTAL_ROCKET.getId()), rocket());
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_BACKPACK.getId()), backpack());
+                Registration.CRYSTAL_BACKPACK.getId()), backpack());
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.CRYSTAL_MAGNET.getId()), magnet());
+                Registration.CRYSTAL_MAGNET.getId()), magnet());
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_ITEMS,
-                ModRegistration.PORTABLE_GENERATOR.getId()), portableGenerator());
+                Registration.PORTABLE_GENERATOR.getId()), portableGenerator());
     }
 
     private SkillData basicMiningTool(String name) {
@@ -1630,7 +1630,7 @@ public class CrystalToolsItemSkillTrees {
     }
 
     public static Identifier attr(Holder<Attribute> attribute) {
-        ResourceKey<?> key = attribute.getKey();
+        ResourceKey<?> key = attribute.key();
         if (key == null) {
             throw new IllegalArgumentException("Invalid attribute " + attribute);
         }

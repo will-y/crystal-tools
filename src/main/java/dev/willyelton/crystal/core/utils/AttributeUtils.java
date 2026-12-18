@@ -42,8 +42,8 @@ public class AttributeUtils {
             }
         }
 
-        if (!found && attribute.getKey() != null) {
-            Identifier rl = baseRl(attribute.getKey().identifier().getPath());
+        if (!found) {
+            Identifier rl = baseRl(attribute.key().identifier().getPath());
             newModifiers.add(new ItemAttributeModifiers.Entry(attribute, new AttributeModifier(rl, 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.bySlot(data.getEquipmentSlot())));
         }
 

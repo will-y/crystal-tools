@@ -1,14 +1,14 @@
 package dev.willyelton.crystal.tools.client.gui.component.backpack;
 
 import dev.willyelton.crystal.core.client.gui.component.CrystalToolsButton;
-import dev.willyelton.crystal.core.common.network.model.BackpackAction;
 import dev.willyelton.crystal.core.common.inventory.container.subscreen.SubScreenContainerMenu;
+import dev.willyelton.crystal.core.common.network.model.BackpackAction;
 import dev.willyelton.crystal.tools.common.network.data.BackpackScreenPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
@@ -33,7 +33,7 @@ public abstract class BackpackActionButton extends CrystalToolsButton {
 
     @Override
     protected void blitButton(GuiGraphicsExtractor guiGraphics, int textureY) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getX(), getY(), getUOffset(), textureY, BUTTON_SIZE, BUTTON_SIZE, 512, 512);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, getX(), getY(), getUOffset(), textureY, BUTTON_SIZE, BUTTON_SIZE, 512, 512);
     }
 
     @Override

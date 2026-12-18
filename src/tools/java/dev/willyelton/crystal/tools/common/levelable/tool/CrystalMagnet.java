@@ -1,11 +1,12 @@
 package dev.willyelton.crystal.tools.common.levelable.tool;
 
 import dev.willyelton.crystal.core.utils.ToolUtils;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.client.events.RegisterKeyBindingsEvent;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.config.CrystalToolsConfig;
 import dev.willyelton.crystal.tools.common.inventory.container.CrystalMagnetContainerMenu;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -69,7 +70,7 @@ public class CrystalMagnet extends LevelableTool {
                     }
                 }
                 e.push(entity.position().subtract(e.position()).normalize().scale(speed));
-                e.setData(ModRegistration.MAGNET_ITEM.get(), true);
+                e.setData(Registration.MAGNET_ITEM.get(), true);
                 affected.getAndIncrement();
             });
 
@@ -110,11 +111,7 @@ public class CrystalMagnet extends LevelableTool {
 
     public void openMagnetFilter(ServerPlayer serverPlayer, ItemStack stack, int slotIndex) {
         serverPlayer.openMenu(
-                new CrystalMagnetMenuSupplier(this, stack, slotIndex),
-                friendlyByteBuf -> {
-                    ItemStack.OPTIONAL_STREAM_CODEC.encode(friendlyByteBuf, stack);
-                    friendlyByteBuf.writeInt(slotIndex);
-                });
+                new CrystalMagnetMenuSupplier(this, stack, slotIndex));
     }
 
     private Predicate<Entity> createPredicate(ItemStack stack) {
@@ -147,6 +144,12 @@ public class CrystalMagnet extends LevelableTool {
         public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
             // Server side constructor
             return new CrystalMagnetContainerMenu(containerId, playerInventory, stack, slotIndex);
+        }
+
+        @Override
+        public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+            ItemStack.OPTIONAL_STREAM_CODEC.encode(buffer, stack);
+            buffer.writeInt(slotIndex);
         }
     }
 }

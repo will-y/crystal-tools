@@ -2,7 +2,6 @@ package dev.willyelton.crystal.tools.common.levelable.block.entity;
 
 import dev.willyelton.crystal.core.common.block.entity.ActionBlockEntity;
 import dev.willyelton.crystal.core.common.block.entity.action.Action;
-import dev.willyelton.crystal.tools.ModRegistration;
 import dev.willyelton.crystal.tools.common.datamap.ActionData;
 import dev.willyelton.crystal.tools.common.datamap.DataMaps;
 import dev.willyelton.crystal.tools.common.inventory.CallbackItemStackHandler;
@@ -11,13 +10,12 @@ import dev.willyelton.crystal.tools.common.levelable.block.CrystalPedestalBlock;
 import dev.willyelton.crystal.tools.common.levelable.block.entity.data.PedestalClientData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Containers;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -28,14 +26,14 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 
-public class CrystalPedestalBlockEntity extends ActionBlockEntity implements MenuProvider {
+public class CrystalPedestalBlockEntity extends ActionBlockEntity {
     private final PedestalClientData clientData = new PedestalClientData();
     private final ItemStacksResourceHandler catalystHandler;
     private final ItemStacksResourceHandler contentsHandler;
     private final NonNullList<ItemStack> catalystStacks = NonNullList.withSize(1, ItemStack.EMPTY);
 
     public CrystalPedestalBlockEntity(BlockPos pos, BlockState blockState) {
-        super(ModRegistration.CRYSTAL_PEDESTAL_BLOCK_ENTITY.get(), pos, blockState);
+        super(dev.willyelton.crystal.tools.Registration.CRYSTAL_PEDESTAL_BLOCK_ENTITY.get(), pos, blockState);
 
         catalystHandler = new CallbackItemStackHandler(catalystStacks, this::setStack) {
             @Override
@@ -69,7 +67,7 @@ public class CrystalPedestalBlockEntity extends ActionBlockEntity implements Men
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return this.saveCustomOnly(registries);
     }
 

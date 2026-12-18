@@ -1,6 +1,6 @@
 package dev.willyelton.crystal.tools.common.inventory.container;
 
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.inventory.container.LevelableContainerMenu;
 import dev.willyelton.crystal.core.common.inventory.container.slot.CrystalSlotItemHandler;
 import dev.willyelton.crystal.tools.common.inventory.container.slot.furnace.CrystalFurnaceFuelSlot;
@@ -20,7 +20,6 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipePropertySet;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
@@ -44,7 +43,7 @@ public class CrystalFurnaceContainerMenu extends LevelableContainerMenu implemen
 
 
     public CrystalFurnaceContainerMenu(int containerId, Level level, BlockPos pos, Inventory playerInventory, ContainerData data) {
-        super(ModRegistration.CRYSTAL_FURNACE_CONTAINER.get(), containerId, playerInventory, data);
+        super(Registration.CRYSTAL_FURNACE_CONTAINER.get(), containerId, playerInventory, data);
         acceptedInputs = level.recipeAccess().propertySet(RecipePropertySet.FURNACE_INPUT);
         blockEntity = (CrystalFurnaceBlockEntity) level.getBlockEntity(pos);
 

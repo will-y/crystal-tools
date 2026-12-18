@@ -1,8 +1,16 @@
 package dev.willyelton.crystal.tools.common.levelable.block.entity;
 
 import com.mojang.serialization.Codec;
-import dev.willyelton.crystal.tools.ModRegistration;
 import dev.willyelton.crystal.core.common.block.entity.SideConfigBlockEntity;
+import dev.willyelton.crystal.core.common.block.entity.action.Action;
+import dev.willyelton.crystal.core.common.block.entity.action.AutoOutputAction;
+import dev.willyelton.crystal.core.common.block.entity.action.AutoOutputable;
+import dev.willyelton.crystal.core.common.block.entity.action.ChunkLoader;
+import dev.willyelton.crystal.core.common.block.entity.action.ChunkLoadingAction;
+import dev.willyelton.crystal.core.common.block.entity.model.LevelableContainerData;
+import dev.willyelton.crystal.core.common.block.entity.model.SideConfigOption;
+import dev.willyelton.crystal.core.utils.InventoryUtils;
+import dev.willyelton.crystal.core.utils.TransferUtils;
 import dev.willyelton.crystal.tools.client.particle.quarry.breakblock.QuarryBreakParticleData;
 import dev.willyelton.crystal.tools.common.components.QuarryData;
 import dev.willyelton.crystal.tools.common.components.QuarrySettings;
@@ -11,29 +19,20 @@ import dev.willyelton.crystal.tools.common.config.CrystalToolsConfig;
 import dev.willyelton.crystal.tools.common.energy.CrystalEnergyStorage;
 import dev.willyelton.crystal.tools.common.inventory.container.CrystalQuarryContainerMenu;
 import dev.willyelton.crystal.tools.common.levelable.block.CrystalQuarryBlock;
-import dev.willyelton.crystal.core.common.block.entity.action.Action;
-import dev.willyelton.crystal.core.common.block.entity.action.AutoOutputAction;
-import dev.willyelton.crystal.core.common.block.entity.action.AutoOutputable;
-import dev.willyelton.crystal.core.common.block.entity.action.ChunkLoader;
-import dev.willyelton.crystal.core.common.block.entity.action.ChunkLoadingAction;
-import dev.willyelton.crystal.core.common.block.entity.model.LevelableContainerData;
-import dev.willyelton.crystal.core.common.block.entity.model.SideConfigOption;
 import dev.willyelton.crystal.tools.common.network.data.QuarryMineBlockPayload;
-import dev.willyelton.crystal.core.utils.InventoryUtils;
-import dev.willyelton.crystal.core.utils.TransferUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -67,17 +66,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.*;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.FORTUNE;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.MINING_SPEED;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.REDSTONE_CONTROL;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.SILK_TOUCH;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.TRASH_FILTER;
 
-public class CrystalQuarryBlockEntity extends SideConfigBlockEntity implements MenuProvider, AutoOutputable, ChunkLoader {
+public class CrystalQuarryBlockEntity extends SideConfigBlockEntity implements AutoOutputable, ChunkLoader {
     public static final int DATA_SIZE = 14;
 
     private static final int INVENTORY_SIZE = 27;
     private static final int MAX_BLOCKS_PER_TICK = 20;
 
     // Itemstacks for mocking fortune and silk touch
-    private static final ItemStack FORTUNE_STACK = new ItemStack(ModRegistration.CRYSTAL_AIOT);
-    private static final ItemStack SILK_TOUCH_STACK = new ItemStack(ModRegistration.CRYSTAL_AIOT);
+    private static final ItemStack FORTUNE_STACK = new ItemStack(dev.willyelton.crystal.tools.Registration.CRYSTAL_AIOT);
+    private static final ItemStack SILK_TOUCH_STACK = new ItemStack(dev.willyelton.crystal.tools.Registration.CRYSTAL_AIOT);
 
     // Item storage
     private final ItemStacksResourceHandler itemHandler;
@@ -132,7 +135,7 @@ public class CrystalQuarryBlockEntity extends SideConfigBlockEntity implements M
     private ChunkLoadingAction chunkLoadingAction;
 
     public CrystalQuarryBlockEntity(BlockPos pos, BlockState state) {
-        super(ModRegistration.CRYSTAL_QUARRY_BLOCK_ENTITY.get(), pos, state);
+        super(dev.willyelton.crystal.tools.Registration.CRYSTAL_QUARRY_BLOCK_ENTITY.get(), pos, state);
 
         useDirt = false;
 
@@ -799,7 +802,7 @@ public class CrystalQuarryBlockEntity extends SideConfigBlockEntity implements M
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return this.saveCustomOnly(registries);
     }
 
@@ -818,5 +821,11 @@ public class CrystalQuarryBlockEntity extends SideConfigBlockEntity implements M
     @Override
     public boolean shouldUnload() {
         return this.finished || this.isRemoved();
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        super.writeClientSideData(menu, buffer);
+        buffer.writeInt(getFilterRows());
     }
 }

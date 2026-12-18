@@ -91,8 +91,8 @@ import java.util.List;
 import static dev.willyelton.crystal.core.utils.constants.ApiConstants.ACTION_TYPE_REGISTRY_KEY;
 import static dev.willyelton.crystal.core.utils.constants.ApiConstants.baseRl;
 
-// TODO: Rename back if that weird issue with the debug Registration goes away
-public class ModRegistration {
+public class Registration {
+
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CrystalTools.MODID);
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CrystalTools.MODID);
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, CrystalTools.MODID);
@@ -100,8 +100,8 @@ public class ModRegistration {
     public static final DeferredRegister<MenuType<?>> CONTAINERS = DeferredRegister.create(Registries.MENU, CrystalTools.MODID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, CrystalTools.MODID);
     public static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER, CrystalTools.MODID);
-    public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, CrystalTools.MODID);
-    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, CrystalTools.MODID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE.key(), CrystalTools.MODID);
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES.key(), CrystalTools.MODID);
     public static final DeferredRegister<ActionType<?, ?>> ACTION_TYPES = DeferredRegister.create(ACTION_TYPE_REGISTRY_KEY, ApiConstants.CORE_MOD_ID);
     public static final DeferredRegister<ContextKeySet> CONTEXT_KEY_SETS = DeferredRegister.create(Registries.CONTEXT_KEY_SET, CrystalTools.MODID);
 

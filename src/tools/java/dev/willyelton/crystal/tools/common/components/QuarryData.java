@@ -29,7 +29,7 @@ public record QuarryData(BlockPos miningAt, float currentProgress, BlockState mi
     public static final StreamCodec<RegistryFriendlyByteBuf, QuarryData> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, QuarryData::miningAt,
             ByteBufCodecs.FLOAT, QuarryData::currentProgress,
-            ByteBufCodecs.optional(ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY)).map(blockState -> blockState.orElse(Blocks.AIR.defaultBlockState()), Optional::ofNullable), QuarryData::miningState,
+            ByteBufCodecs.optional(ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY::byId, Block.BLOCK_STATE_REGISTRY::getId)).map(blockState -> blockState.orElse(Blocks.AIR.defaultBlockState()), Optional::ofNullable), QuarryData::miningState,
             ByteBufCodecs.BOOL, QuarryData::finished,
             ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), QuarryData::waitingStacks,
             ByteBufCodecs.INT, QuarryData::currentEnergy,

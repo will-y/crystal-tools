@@ -17,7 +17,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
@@ -37,9 +36,6 @@ public class ToolUtils {
     }
 
     public static boolean hasSkillTree(ItemStack stack) {
-        ResourceKey<Item> key = stack.typeHolder().getKey();
-        if (key == null) return false;
-
         if (stack.typeHolder().getData(CrystalCoreDataMaps.SKILL_TREES) == null) return false;
 
         return !SkillTreeBlackListRegistry.skillTreeBlackListed(stack);

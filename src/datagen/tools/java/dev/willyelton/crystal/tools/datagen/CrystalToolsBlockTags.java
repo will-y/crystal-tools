@@ -1,7 +1,6 @@
 package dev.willyelton.crystal.tools.datagen;
 
-import dev.willyelton.crystal.tools.CrystalTools;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.common.tags.CrystalToolsTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -12,17 +11,17 @@ import java.util.concurrent.CompletableFuture;
 
 public class CrystalToolsBlockTags extends BlockTagsProvider {
     public CrystalToolsBlockTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, CrystalTools.MODID);
+        super(output, lookupProvider);
     }
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
-                ModRegistration.CRYSTAL_FURNACE.getKey(),
-                ModRegistration.CRYSTAL_GENERATOR.getKey(),
-                ModRegistration.CRYSTAL_QUARRY.getKey(),
-                ModRegistration.QUARRY_STABILIZER.getKey(),
-                ModRegistration.CRYSTAL_PEDESTAL.getKey());
+                Registration.CRYSTAL_FURNACE.key(),
+                Registration.CRYSTAL_GENERATOR.key(),
+                Registration.CRYSTAL_QUARRY.key(),
+                Registration.QUARRY_STABILIZER.key(),
+                Registration.CRYSTAL_PEDESTAL.key());
 
         tag(CrystalToolsTags.MINABLE_WITH_AIOT)
                 .addTag(BlockTags.MINEABLE_WITH_AXE)

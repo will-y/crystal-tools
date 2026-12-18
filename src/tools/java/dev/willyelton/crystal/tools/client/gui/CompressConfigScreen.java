@@ -1,10 +1,10 @@
 package dev.willyelton.crystal.tools.client.gui;
 
 import dev.willyelton.crystal.core.client.gui.ContainerSubScreen;
-import dev.willyelton.crystal.tools.common.inventory.container.CrystalBackpackContainerMenu;
 import dev.willyelton.crystal.core.common.inventory.container.SubScreenType;
+import dev.willyelton.crystal.tools.common.inventory.container.CrystalBackpackContainerMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -20,7 +20,7 @@ public class CompressConfigScreen extends ContainerSubScreen<CrystalBackpackCont
 
     @Override
     protected void drawContentRow(GuiGraphicsExtractor guiGraphics, int row) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos + TOP_BAR_HEIGHT + ROW_HEIGHT * row, 0, 317, INVENTORY_WIDTH, ROW_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos + TOP_BAR_HEIGHT + ROW_HEIGHT * row, 0, 317, INVENTORY_WIDTH, ROW_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
     }
 
     @Override

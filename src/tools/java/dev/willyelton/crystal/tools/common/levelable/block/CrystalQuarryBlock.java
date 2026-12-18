@@ -1,6 +1,5 @@
 package dev.willyelton.crystal.tools.common.levelable.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.willyelton.crystal.core.common.inventory.container.CrystalToolsMenuProvider;
 import dev.willyelton.crystal.tools.common.levelable.block.entity.CrystalQuarryBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -62,10 +61,7 @@ public class CrystalQuarryBlock extends BaseEntityBlock implements CrystalToolsM
     public void openContainer(Level level, BlockPos pos, Player player) {
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof CrystalQuarryBlockEntity crystalQuarryBlockEntity && player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(crystalQuarryBlockEntity, registryFriendlyByteBuf -> {
-                registryFriendlyByteBuf.writeBlockPos(pos);
-                registryFriendlyByteBuf.writeInt(crystalQuarryBlockEntity.getFilterRows());
-            });
+            serverPlayer.openMenu(crystalQuarryBlockEntity);
         } else {
             throw new IllegalStateException("Our named container provider is missing!");
         }

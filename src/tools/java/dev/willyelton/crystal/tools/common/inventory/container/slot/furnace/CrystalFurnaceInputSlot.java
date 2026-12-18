@@ -1,7 +1,7 @@
 package dev.willyelton.crystal.tools.common.inventory.container.slot.furnace;
 
-import dev.willyelton.crystal.tools.common.inventory.container.CrystalFurnaceContainerMenu;
 import dev.willyelton.crystal.core.common.inventory.container.slot.CrystalSlotItemHandler;
+import dev.willyelton.crystal.tools.common.inventory.container.CrystalFurnaceContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import org.apache.commons.lang3.function.TriConsumer;
@@ -14,7 +14,7 @@ public class CrystalFurnaceInputSlot extends CrystalSlotItemHandler {
 
     public CrystalFurnaceInputSlot(CrystalFurnaceContainerMenu crystalFurnaceContainerMenu, ItemStacksResourceHandler itemHandler, int index, int x, int y,
                                    @Nullable TriConsumer<ItemStack, ItemStack, Integer> onSet) {
-        super(itemHandler, index, x, y);
+        super(itemHandler, index, x, y, Section.CONTAINER);
         this.crystalFurnaceContainerMenu = crystalFurnaceContainerMenu;
         this.onSet = onSet == null ? (a, b, c) -> {} : onSet;
     }

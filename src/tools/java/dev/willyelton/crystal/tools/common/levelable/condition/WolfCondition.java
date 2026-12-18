@@ -1,6 +1,6 @@
 package dev.willyelton.crystal.tools.common.levelable.condition;
 
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.levelable.condition.LevelableEntityCondition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
@@ -13,7 +13,7 @@ public class WolfCondition implements LevelableEntityCondition {
     @Override
     public boolean check(LivingEntity livingEntity, Player player) {
         if (livingEntity instanceof Wolf wolf) {
-            return wolf.isOwnedBy(player) && wolf.getData(ModRegistration.WOLF_COLLAR);
+            return wolf.isOwnedBy(player) && wolf.getData(Registration.WOLF_COLLAR);
         }
 
         return false;

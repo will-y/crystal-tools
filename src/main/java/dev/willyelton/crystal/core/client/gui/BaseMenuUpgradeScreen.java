@@ -78,8 +78,8 @@ public abstract class BaseMenuUpgradeScreen<T extends LevelableContainerMenu> ex
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         int xOffset = (IntegerUtils.getDigits(this.menu.getExp()) - 1) * 6 + (IntegerUtils.getDigits(this.menu.getExpCap()) - 2) * 6;
         guiGraphics.text(this.font,
                 Component.literal(String.format("Exp: %d/%d", this.menu.getExp(), this.menu.getExpCap())),

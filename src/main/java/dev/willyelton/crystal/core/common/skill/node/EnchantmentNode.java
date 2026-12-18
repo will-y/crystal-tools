@@ -93,8 +93,8 @@ public final class EnchantmentNode extends SkillDataNode implements ItemStackNod
                     if (EnchantmentUtils.hasEnchantment(stack, Enchantments.SILK_TOUCH)) {
                         return;
                     }
-                } else if (TOGGLE_ENCHANTMENTS.containsKey(enchantmentOptional.get().getKey())) {
-                    stack.set(TOGGLE_ENCHANTMENTS.get(enchantmentOptional.get().getKey()), true);
+                } else if (TOGGLE_ENCHANTMENTS.containsKey(enchantmentOptional.get().key())) {
+                    stack.set(TOGGLE_ENCHANTMENTS.get(enchantmentOptional.get().key()), true);
                 }
 
                 enchantmentOptional.ifPresent(enchantmentReference -> stack.enchant(enchantmentReference, this.level));

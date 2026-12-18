@@ -7,5 +7,5 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 
 @FunctionalInterface
 public interface SlotFactory<T extends Slot> {
-    T create(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier, int index, int x, int y);
+    T create(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier, int index, int x, int y, Slot.Section section);
 }

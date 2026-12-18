@@ -1,7 +1,6 @@
 package dev.willyelton.crystal.core.datagen;
 
 import dev.willyelton.crystal.core.Registration;
-import dev.willyelton.crystal.core.utils.constants.ApiConstants;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
@@ -10,7 +9,7 @@ import net.minecraft.data.PackOutput;
 
 public class CrystalCoreModels extends ModelProvider  {
     public CrystalCoreModels(PackOutput packOutput) {
-        super(packOutput, ApiConstants.CORE_MOD_ID);
+        super(packOutput);
     }
 
     @Override

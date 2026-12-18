@@ -1,8 +1,7 @@
 package dev.willyelton.crystal.tools.common.inventory.container.slot.furnace;
 
-import dev.willyelton.crystal.tools.common.inventory.container.CrystalFurnaceContainerMenu;
 import dev.willyelton.crystal.core.common.inventory.container.slot.CrystalSlotItemHandler;
-import dev.willyelton.crystal.tools.common.levelable.block.entity.CrystalFurnaceBlockEntity;
+import dev.willyelton.crystal.tools.common.inventory.container.CrystalFurnaceContainerMenu;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -16,7 +15,7 @@ public class CrystalFurnaceOutputSlot extends CrystalSlotItemHandler {
 
     public CrystalFurnaceOutputSlot(CrystalFurnaceContainerMenu crystalFurnaceContainerMenu, ItemStacksResourceHandler itemHandler,
                                     Player player, int index, int x, int y) {
-        super(itemHandler, index, x, y);
+        super(itemHandler, index, x, y, Section.CONTAINER);
 
         this.crystalFurnaceContainerMenu = crystalFurnaceContainerMenu;
         this.player = player;

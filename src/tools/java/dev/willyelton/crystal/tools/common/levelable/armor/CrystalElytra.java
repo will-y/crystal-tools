@@ -47,11 +47,6 @@ public class CrystalElytra extends LevelableTool implements LevelableItem {
     }
 
     @Override
-    public  EquipmentSlot getEquipmentSlot(ItemStack stack) {
-        return EquipmentSlot.CHEST;
-    }
-
-    @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
         super.inventoryTick(stack, level, entity, slot);
 

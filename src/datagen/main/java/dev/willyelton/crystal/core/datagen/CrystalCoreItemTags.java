@@ -2,7 +2,6 @@ package dev.willyelton.crystal.core.datagen;
 
 import dev.willyelton.crystal.core.Registration;
 import dev.willyelton.crystal.core.common.tag.CrystalCoreTags;
-import dev.willyelton.crystal.core.utils.constants.ApiConstants;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -14,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class CrystalCoreItemTags extends TagsProvider<Item> {
     public CrystalCoreItemTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.ITEM, lookupProvider, ApiConstants.CORE_MOD_ID);
+        super(output, Registries.ITEM, lookupProvider);
     }
 
     @Override
@@ -27,5 +26,8 @@ public class CrystalCoreItemTags extends TagsProvider<Item> {
 
         this.getOrCreateRawBuilder(CrystalCoreTags.RODS_METAL_NETHERITE).addElement(
                 Registration.NETHERITE_STICK.getId());
+
+        this.getOrCreateRawBuilder(CrystalCoreTags.REPAIRS_CRYSTAL).addElement(
+                Registration.CRYSTAL.getId());
     }
 }

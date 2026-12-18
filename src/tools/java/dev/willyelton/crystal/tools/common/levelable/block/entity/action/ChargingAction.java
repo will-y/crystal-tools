@@ -1,6 +1,6 @@
 package dev.willyelton.crystal.tools.common.levelable.block.entity.action;
 
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.block.entity.ActionBlockEntity;
 import dev.willyelton.crystal.core.common.block.entity.action.Action;
 import dev.willyelton.crystal.core.common.block.entity.action.ActionParameters;
@@ -41,7 +41,7 @@ public class ChargingAction extends Action {
 
     @Override
     public Identifier getActionType() {
-        return ModRegistration.CHARGE_ACTION.getId();
+        return Registration.CHARGE_ACTION.getId();
     }
 
     @Override

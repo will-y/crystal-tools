@@ -8,7 +8,7 @@ import dev.willyelton.crystal.core.common.skill.requirement.SkillItemRequirement
 import dev.willyelton.crystal.core.utils.Colors;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -54,10 +54,12 @@ public class SkillButton extends CrystalToolsButton {
     }
 
     @Override
-    public void extractContents(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(@NotNull GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         if (this.visible) {
             this.isHovered = mouseX >= this.getX() + xOffset && mouseY >= this.getY() + yOffset && mouseX < this.getX() + xOffset + this.width && mouseY < this.getY() + yOffset + this.height;
-            super.extractContents(guiGraphics, mouseX, mouseY, partialTick);
+            super.extractContents(guiGraphics);
             if (CrystalCoreConfig.ENABLE_ITEM_REQUIREMENTS.get() && !this.isComplete)
                 this.renderItems(guiGraphics);
         }
@@ -66,9 +68,9 @@ public class SkillButton extends CrystalToolsButton {
     @Override
     protected void blitButton(GuiGraphicsExtractor guiGraphics, int textureY) {
         // first half of button
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SKILL_BUTTON_LOCATION, this.getX() + xOffset, this.getY() + yOffset, 0, textureY * 20, this.width / 2, this.height, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, SKILL_BUTTON_LOCATION, this.getX() + xOffset, this.getY() + yOffset, 0, textureY * 20, this.width / 2, this.height, 256, 256);
         // second half of button
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SKILL_BUTTON_LOCATION, this.getX() + this.width / 2 + xOffset, this.getY() + yOffset, 200 - this.width / 2, textureY * 20, this.width / 2, this.height, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, SKILL_BUTTON_LOCATION, this.getX() + this.width / 2 + xOffset, this.getY() + yOffset, 200 - this.width / 2, textureY * 20, this.width / 2, this.height, 256, 256);
     }
 
     @Override

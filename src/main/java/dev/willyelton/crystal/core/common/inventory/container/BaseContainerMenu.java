@@ -39,53 +39,64 @@ public abstract class BaseContainerMenu extends AbstractContainerMenu implements
         }
     }
 
-    protected <T extends Slot> void addSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier, int index, int x, int y, @Nullable NonNullList<T> slotList, SlotFactory<T> slotFactory) {
-        T slot = slotFactory.create(handler, indexModifier, index, x, y);
+    protected <T extends Slot> void addSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier,
+                                            int index, int x, int y, @Nullable NonNullList<T> slotList,
+                                            SlotFactory<T> slotFactory, Slot.Section section) {
+        T slot = slotFactory.create(handler, indexModifier, index, x, y, section);
         addSlot(slot);
         if (slotList != null) {
             slotList.add(slot);
         }
     }
 
-    protected void addSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier, int index, int x, int y) {
-        addSlot(handler, indexModifier, index, x, y, null, CrystalSlotItemHandler::new);
+    protected void addSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier,
+                           int index, int x, int y, Slot.Section section) {
+        addSlot(handler, indexModifier, index, x, y, null, CrystalSlotItemHandler::new, section);
     }
 
-    protected <T extends Slot> void addSlot(ItemStacksResourceHandler handler, int index, int x, int y, @Nullable NonNullList<T> slotList, SlotFactory<T> slotFactory) {
-        addSlot(handler, handler::set, index, x, y, slotList, slotFactory);
+    protected <T extends Slot> void addSlot(ItemStacksResourceHandler handler, int index, int x, int y,
+                                            @Nullable NonNullList<T> slotList, SlotFactory<T> slotFactory, Slot.Section section) {
+        addSlot(handler, handler::set, index, x, y, slotList, slotFactory, section);
     }
 
-    protected void addSlot(ItemStacksResourceHandler handler, int index, int x, int y) {
-        addSlot(handler, index, x, y, null, CrystalSlotItemHandler::new);
+    protected void addSlot(ItemStacksResourceHandler handler, int index, int x, int y, Slot.Section section) {
+        addSlot(handler, index, x, y, null, CrystalSlotItemHandler::new, section);
     }
 
-    protected int addSlotRange(ItemStacksResourceHandler handler, int index, int x, int y, int amount, int dx) {
-        return addSlotRange(handler, handler::set, index, x, y, amount, dx, null, CrystalSlotItemHandler::new);
+    protected int addSlotRange(ItemStacksResourceHandler handler, int index, int x, int y, int amount, int dx, Slot.Section section) {
+        return addSlotRange(handler, handler::set, index, x, y, amount, dx, null, CrystalSlotItemHandler::new, section);
     }
 
-    protected <T extends Slot> int addSlotRange(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier, int index, int x, int y, int amount, int dx, @Nullable NonNullList<T> slotList, SlotFactory<T> slotFactory) {
+    protected <T extends Slot> int addSlotRange(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier,
+                                                int index, int x, int y, int amount, int dx, @Nullable NonNullList<T> slotList,
+                                                SlotFactory<T> slotFactory, Slot.Section section) {
         for (int i = 0; i < amount; i++) {
-            addSlot(handler, indexModifier, index, x, y, slotList, slotFactory);
+            addSlot(handler, indexModifier, index, x, y, slotList, slotFactory, section);
             x += dx;
             index++;
         }
         return index;
     }
 
-    protected int addSlotBox(ItemStacksResourceHandler handler, int index, int x, int y, int horAmount, int dx, int verAmount, int dy) {
-        return addSlotBox(handler, index, x, y, horAmount, dx, verAmount, dy, null, CrystalSlotItemHandler::new);
+    protected int addSlotBox(ItemStacksResourceHandler handler, int index, int x, int y, int horAmount, int dx, int verAmount,
+                             int dy, Slot.Section section) {
+        return addSlotBox(handler, index, x, y, horAmount, dx, verAmount, dy, null, CrystalSlotItemHandler::new, section);
     }
 
-    protected <T extends Slot> int addSlotBox(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier, int index, int x, int y, int horAmount, int dx, int verAmount, int dy, @Nullable NonNullList<T> slotList, SlotFactory<T> slotFactory) {
+    protected <T extends Slot> int addSlotBox(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier,
+                                              int index, int x, int y, int horAmount, int dx, int verAmount, int dy,
+                                              @Nullable NonNullList<T> slotList, SlotFactory<T> slotFactory, Slot.Section section) {
         for (int j = 0; j < verAmount; j++) {
-            index = addSlotRange(handler, indexModifier, index, x, y, horAmount, dx, slotList, slotFactory);
+            index = addSlotRange(handler, indexModifier, index, x, y, horAmount, dx, slotList, slotFactory, section);
             y += dy;
         }
         return index;
     }
 
-    protected <T extends Slot> int addSlotBox(ItemStacksResourceHandler handler, int index, int x, int y, int horAmount, int dx, int verAmount, int dy, @Nullable NonNullList<T> slotList, SlotFactory<T> slotFactory) {
-        return addSlotBox(handler, handler::set, index, x, y, horAmount, dx, verAmount, dy, slotList, slotFactory);
+    protected <T extends Slot> int addSlotBox(ItemStacksResourceHandler handler, int index, int x, int y, int horAmount,
+                                              int dx, int verAmount, int dy, @Nullable NonNullList<T> slotList,
+                                              SlotFactory<T> slotFactory, Slot.Section section) {
+        return addSlotBox(handler, handler::set, index, x, y, horAmount, dx, verAmount, dy, slotList, slotFactory, section);
     }
 
     protected void layoutPlayerInventorySlots(int leftCol, int topRow) {
@@ -102,7 +113,7 @@ public abstract class BaseContainerMenu extends AbstractContainerMenu implements
         for (int j = 0; j < 3; j++) {
             int x = leftCol;
             for (int i = 0; i < 9; i++) {
-                T slot = slotFactory.create(playerInventory, TransferUtils.playerIndexModifier(player.getInventory()), index, x, y);
+                T slot = slotFactory.create(playerInventory, TransferUtils.playerIndexModifier(player.getInventory()), index, x, y, Slot.Section.INVENTORY);
                 addSlot(slot);
                 if (slotList != null) {
                     slotList.add(slot);
@@ -121,7 +132,7 @@ public abstract class BaseContainerMenu extends AbstractContainerMenu implements
         int x = leftCol;
         int index = 0;
         for (int i = 0; i < 9; i++) {
-            T slot = slotFactory.create(playerInventory, TransferUtils.playerIndexModifier(player.getInventory()), index, x, topRow);
+            T slot = slotFactory.create(playerInventory, TransferUtils.playerIndexModifier(player.getInventory()), index, x, topRow, Slot.Section.HOTBAR);
             addSlot(slot);
             if (slotList != null) {
                 slotList.add(slot);

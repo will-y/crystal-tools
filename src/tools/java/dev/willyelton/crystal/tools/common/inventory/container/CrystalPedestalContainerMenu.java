@@ -1,6 +1,6 @@
 package dev.willyelton.crystal.tools.common.inventory.container;
 
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.inventory.container.BaseContainerMenu;
 import dev.willyelton.crystal.tools.common.levelable.block.entity.CrystalPedestalBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -23,13 +23,13 @@ public class CrystalPedestalContainerMenu extends BaseContainerMenu {
 
     // Server Constructor
     public CrystalPedestalContainerMenu(int containerId, Inventory playerInventory, BlockPos pos) {
-        super(ModRegistration.CRYSTAL_PEDESTAL_CONTAINER.get(), containerId, playerInventory, null);
+        super(Registration.CRYSTAL_PEDESTAL_CONTAINER.get(), containerId, playerInventory, null);
         Level level = playerInventory.player.level();
         blockEntity = (CrystalPedestalBlockEntity) level.getBlockEntity(pos);
 
         if (blockEntity == null) return;
 
-        this.addSlotBox(blockEntity.getContentsHandler(), 0, 8, 18, 9, 18, 3, 18);
+        this.addSlotBox(blockEntity.getContentsHandler(), 0, 8, 18, 9, 18, 3, 18, Slot.Section.CONTAINER);
         this.layoutPlayerInventorySlots(8, 85);
     }
 

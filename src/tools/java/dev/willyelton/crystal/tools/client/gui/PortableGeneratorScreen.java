@@ -1,16 +1,16 @@
 package dev.willyelton.crystal.tools.client.gui;
 
-import dev.willyelton.crystal.tools.CrystalTools;
 import dev.willyelton.crystal.core.client.gui.UpgradeScreen;
 import dev.willyelton.crystal.core.common.capability.Capabilities;
 import dev.willyelton.crystal.core.common.capability.Levelable;
 import dev.willyelton.crystal.core.common.event.DatapackRegistryEvents;
+import dev.willyelton.crystal.core.common.skill.SkillData;
+import dev.willyelton.crystal.tools.CrystalTools;
 import dev.willyelton.crystal.tools.common.inventory.container.AbstractGeneratorContainerMenu;
 import dev.willyelton.crystal.tools.common.inventory.container.PortableGeneratorContainerMenu;
-import dev.willyelton.crystal.core.common.skill.SkillData;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
@@ -53,8 +53,8 @@ public class PortableGeneratorScreen extends CrystalGeneratorScreen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         this.renderDisabledSlots(guiGraphics);
     }
 
@@ -99,7 +99,7 @@ public class PortableGeneratorScreen extends CrystalGeneratorScreen {
         for (int i = activeSlots; i < TOTAL_SLOTS; i++) {
             int x = i % SLOTS_PER_ROW;
             int y = i / SLOTS_PER_ROW;
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture(), leftPos + START_X + x * DISABLED_SLOT_TEXTURE_SIZE - 1, topPos + START_Y + y * DISABLED_SLOT_TEXTURE_SIZE - 1, DISABLED_SLOT_TEXTURE_X, DISABLED_SLOT_TEXTURE_Y, DISABLED_SLOT_TEXTURE_SIZE, DISABLED_SLOT_TEXTURE_SIZE, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, texture(), leftPos + START_X + x * DISABLED_SLOT_TEXTURE_SIZE - 1, topPos + START_Y + y * DISABLED_SLOT_TEXTURE_SIZE - 1, DISABLED_SLOT_TEXTURE_X, DISABLED_SLOT_TEXTURE_Y, DISABLED_SLOT_TEXTURE_SIZE, DISABLED_SLOT_TEXTURE_SIZE, 256, 256);
         }
     }
 }

@@ -2,7 +2,7 @@ package dev.willyelton.crystal.tools.common.levelable.block.entity.action;
 
 import com.google.common.primitives.Floats;
 import com.mojang.serialization.Codec;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.block.entity.ActionBlockEntity;
 import dev.willyelton.crystal.core.common.block.entity.action.Action;
 import dev.willyelton.crystal.core.common.block.entity.action.ActionParameters;
@@ -112,7 +112,7 @@ public class BlockBreakAction extends Action {
 
     @Override
     public Identifier getActionType() {
-        return ModRegistration.BLOCK_BREAK_ACTION.getId();
+        return Registration.BLOCK_BREAK_ACTION.getId();
     }
 
     @Override

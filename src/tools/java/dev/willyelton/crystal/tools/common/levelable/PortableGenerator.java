@@ -5,7 +5,7 @@ import dev.willyelton.crystal.core.common.block.entity.model.ILevelableContainer
 import dev.willyelton.crystal.core.common.capability.Levelable;
 import dev.willyelton.crystal.core.common.compat.curios.CuriosCompatibility;
 import dev.willyelton.crystal.core.common.levelable.LevelableItem;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.config.CrystalToolsConfig;
 import dev.willyelton.crystal.tools.common.datamap.GeneratorFuelData;
@@ -13,6 +13,7 @@ import dev.willyelton.crystal.tools.common.inventory.PortableGeneratorInventory;
 import dev.willyelton.crystal.tools.common.inventory.container.PortableGeneratorContainerMenu;
 import dev.willyelton.crystal.tools.common.levelable.block.entity.data.ItemStackLevelableContainerData;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -63,10 +64,7 @@ public class PortableGenerator extends Item implements LevelableItem {
 
         if (player instanceof ServerPlayer serverPlayer) {
             serverPlayer.openMenu(
-                    new PortableGeneratorMenuSupplier(this, stack),
-                    registryFriendlyByteBuf -> {
-                        ItemStack.OPTIONAL_STREAM_CODEC.encode(registryFriendlyByteBuf, stack);
-                    });
+                    new PortableGeneratorMenuSupplier(this, stack));
         }
 
         return InteractionResult.SUCCESS;
@@ -278,6 +276,11 @@ public class PortableGenerator extends Item implements LevelableItem {
             return new PortableGeneratorContainerMenu(containerId, playerInventory, createDataAccess(stack), stack);
         }
 
+        @Override
+        public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+            ItemStack.OPTIONAL_STREAM_CODEC.encode(buffer, stack);
+        }
+
         private ILevelableContainerData createDataAccess(ItemStack stack) {
             return new ItemStackLevelableContainerData(stack) {
                 @Override
@@ -319,7 +322,7 @@ public class PortableGenerator extends Item implements LevelableItem {
         return new LootContext.Builder(
                 new LootParams.Builder(level)
                         .withOptionalParameter(NeoForgeLootContextParams.QUERIED_STACK, queriedStack.isEmpty() ? null : queriedStack)
-                        .create(ModRegistration.PORTABLE_GENERATOR_CONTEXT_KEY.get())
+                        .create(Registration.PORTABLE_GENERATOR_CONTEXT_KEY.get())
         )
                 .create(Optional.empty());
     }

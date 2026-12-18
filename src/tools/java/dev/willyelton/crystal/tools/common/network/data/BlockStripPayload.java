@@ -17,7 +17,7 @@ public record BlockStripPayload(BlockPos blockPos, InteractionHand hand, BlockSt
     public static final StreamCodec<RegistryFriendlyByteBuf, BlockStripPayload> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, BlockStripPayload::blockPos,
             NeoForgeStreamCodecs.enumCodec(InteractionHand.class), BlockStripPayload::hand,
-            ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY), BlockStripPayload::strippedState,
+            ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY::byId, Block.BLOCK_STATE_REGISTRY::getId), BlockStripPayload::strippedState,
             BlockStripPayload::new);
 
     @Override

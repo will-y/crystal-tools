@@ -1,8 +1,8 @@
 package dev.willyelton.crystal.tools.common.levelable.block.entity;
 
 import com.google.common.base.Predicates;
-import dev.willyelton.crystal.tools.ModRegistration;
 import dev.willyelton.crystal.core.common.block.entity.LevelableBlockEntity;
+import dev.willyelton.crystal.core.common.block.entity.model.LevelableContainerData;
 import dev.willyelton.crystal.tools.common.components.GeneratorData;
 import dev.willyelton.crystal.tools.common.components.GeneratorUpgrades;
 import dev.willyelton.crystal.tools.common.config.CrystalToolsConfig;
@@ -12,7 +12,6 @@ import dev.willyelton.crystal.tools.common.energy.CrystalEnergyStorage;
 import dev.willyelton.crystal.tools.common.inventory.GeneratorItemStackHandler;
 import dev.willyelton.crystal.tools.common.inventory.container.CrystalGeneratorContainerMenu;
 import dev.willyelton.crystal.tools.common.levelable.block.CrystalFurnaceBlock;
-import dev.willyelton.crystal.core.common.block.entity.model.LevelableContainerData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -21,7 +20,6 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -50,9 +48,16 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.*;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.FE_CAPACITY;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.FE_GENERATION;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.FOOD_GENERATOR;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.FUEL_EFFICIENCY;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.GEM_GENERATOR;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.METAL_GENERATOR;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.REDSTONE_CONTROL;
+import static dev.willyelton.crystal.tools.utils.constants.BlockEntityResourceLocations.SAVE_FUEL;
 
-public class CrystalGeneratorBlockEntity extends LevelableBlockEntity implements MenuProvider {
+public class CrystalGeneratorBlockEntity extends LevelableBlockEntity {
     public static final int DATA_SIZE = 5;
     private static final int SIZE = 1;
 
@@ -82,7 +87,7 @@ public class CrystalGeneratorBlockEntity extends LevelableBlockEntity implements
     private ItemStack burnedItem = ItemStack.EMPTY;
 
     public CrystalGeneratorBlockEntity(BlockPos pos, BlockState state) {
-        super(ModRegistration.CRYSTAL_GENERATOR_BLOCK_ENTITY.get(), pos, state);
+        super(dev.willyelton.crystal.tools.Registration.CRYSTAL_GENERATOR_BLOCK_ENTITY.get(), pos, state);
         fuelHandler = new GeneratorItemStackHandler(NonNullList.withSize(SIZE, ItemStack.EMPTY), this);
 
         baseFEStorage = CrystalToolsConfig.BASE_FE_STORAGE.get();

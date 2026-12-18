@@ -12,8 +12,8 @@ import dev.willyelton.crystal.tools.client.gui.component.backpack.MatchContentsB
 import dev.willyelton.crystal.tools.client.gui.component.backpack.WhitelistToggleButton;
 import dev.willyelton.crystal.tools.common.network.data.BackpackScreenPayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -71,7 +71,7 @@ public class FilterConfigScreen<T extends BaseContainerMenu & SubScreenContainer
 
     @Override
     protected void drawContentRow(GuiGraphicsExtractor guiGraphics, int row) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos + TOP_BAR_HEIGHT + ROW_HEIGHT * row, 0, 222, INVENTORY_WIDTH, ROW_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos + TOP_BAR_HEIGHT + ROW_HEIGHT * row, 0, 222, INVENTORY_WIDTH, ROW_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
     }
 
     @Override

@@ -69,7 +69,7 @@ public class CrystalGeneratorBlock extends BaseEntityBlock implements CrystalToo
     public void openContainer(Level level, BlockPos pos, Player player) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof CrystalGeneratorBlockEntity crystalGeneratorBlockEntity && player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(crystalGeneratorBlockEntity, registryFriendlyByteBuf -> registryFriendlyByteBuf.writeBlockPos(pos));
+            serverPlayer.openMenu(crystalGeneratorBlockEntity);
         } else {
             throw new IllegalStateException("Crystal generator block doesn't have a block entity!");
         }

@@ -1,11 +1,11 @@
 package dev.willyelton.crystal.tools.common.levelable.block;
 
+import dev.willyelton.crystal.core.utils.Colors;
 import dev.willyelton.crystal.tools.CrystalTools;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.client.renderer.QuarryLaserRenderer;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.config.CrystalToolsConfig;
-import dev.willyelton.crystal.core.utils.Colors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -46,7 +46,7 @@ public class QuarryStabilizer extends Block {
     public QuarryStabilizer(Properties properties) {
         super(properties
                 .lightLevel((state) -> 14)
-                .sound(SoundType.AMETHYST)
+                .sound(BlockSoundSets.AMETHYST_CLUSTER)
                 .strength(5.0F, 6.0F));
     }
 
@@ -79,7 +79,7 @@ public class QuarryStabilizer extends Block {
                 QuarryLaserRenderer.startTemporaryLaser(level.getGameTime() + timeBetweenBlocks(stabilizerPositions.get(0), stabilizerPositions.get(1), stabilizerPositions.get(2), stabilizerPositions.get(3)), level.getGameTime() + 200, stabilizerPositions.get(3), stabilizerPositions.get(0), color);
             }
         } else {
-            if (stabilizerPositions.size() == 4 && stack.is(ModRegistration.CRYSTAL_QUARRY_ITEM)) {
+            if (stabilizerPositions.size() == 4 && stack.is(Registration.CRYSTAL_QUARRY_ITEM)) {
                 stack.remove(DataComponents.QUARRY_DATA);
                 stack.set(DataComponents.QUARRY_BOUNDS, stabilizerPositions);
                 player.sendOverlayMessage(Component.literal("Stabilizer Positions Saved to Quarry"));

@@ -4,7 +4,7 @@ import dev.willyelton.crystal.core.common.registry.ModeSwitchHandlerRegistry;
 import dev.willyelton.crystal.core.common.skill.SkillData;
 import dev.willyelton.crystal.core.utils.AttributeUtils;
 import dev.willyelton.crystal.core.utils.EnchantmentUtils;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.tools.common.levelable.tool.UseMode;
 import net.minecraft.core.Holder;
@@ -54,7 +54,7 @@ public class ModeSwitchHandlers {
         // Backpack
         ModeSwitchHandlerRegistry.addModeSwitchHandler((player, stack, skillData, hasShiftDown, hasCtrlDown, hasAltDown, isHeld) -> {
             // TODO: Does this display messages when you don't have the pickup upgrade yet?
-            if (stack.is(ModRegistration.CRYSTAL_BACKPACK)) {
+            if (stack.is(Registration.CRYSTAL_BACKPACK)) {
                 boolean pickupDisabled = stack.getOrDefault(DataComponents.PICKUP_DISABLED, false);
                 stack.set(DataComponents.PICKUP_DISABLED, !pickupDisabled);
                 player.sendOverlayMessage(Component.literal("Auto Pickup " + (pickupDisabled ? "Enabled" : "Disabled")));
@@ -67,7 +67,7 @@ public class ModeSwitchHandlers {
 
         // AIOT
         ModeSwitchHandlerRegistry.addModeSwitchHandler((player, stack, skillData, hasShiftDown, hasCtrlDown, hasAltDown, isHeld) -> {
-            if (hasAltDown && !hasShiftDown && !hasCtrlDown && stack.is(ModRegistration.CRYSTAL_AIOT)) {
+            if (hasAltDown && !hasShiftDown && !hasCtrlDown && stack.is(Registration.CRYSTAL_AIOT)) {
                 UseMode currentMode = stack.getOrDefault(DataComponents.USE_MODE, UseMode.HOE);
                 UseMode nextMode = UseMode.nextMode(stack, currentMode);
                 stack.set(DataComponents.USE_MODE, nextMode);
@@ -83,7 +83,7 @@ public class ModeSwitchHandlers {
 
         // Trident
         ModeSwitchHandlerRegistry.addModeSwitchHandler((player, stack, skillData, hasShiftDown, hasCtrlDown, hasAltDown, isHeld) -> {
-            if (stack.getOrDefault(dev.willyelton.crystal.core.common.datacomponent.DataComponents.MINE_MODE, false) && stack.is(ModRegistration.CRYSTAL_TRIDENT)) {
+            if (stack.getOrDefault(dev.willyelton.crystal.core.common.datacomponent.DataComponents.MINE_MODE, false) && stack.is(Registration.CRYSTAL_TRIDENT)) {
                 boolean riptideDisabled = stack.getOrDefault(DataComponents.RIPTIDE_DISABLED, false);
                 stack.set(DataComponents.RIPTIDE_DISABLED, !riptideDisabled);
                 player.sendOverlayMessage(Component.literal("Riptide " + (riptideDisabled ? "Enabled" : "Disabled")));
@@ -109,7 +109,7 @@ public class ModeSwitchHandlers {
 
     // TODO: Maybe move all of the armor ones to core?
     private static boolean disableNightVision(Player player, ItemStack stack) {
-        if (stack.is(ModRegistration.CRYSTAL_HELMET.get()) && stack.getOrDefault(dev.willyelton.crystal.core.common.datacomponent.DataComponents.NIGHT_VISION, false)) {
+        if (stack.is(Registration.CRYSTAL_HELMET.get()) && stack.getOrDefault(dev.willyelton.crystal.core.common.datacomponent.DataComponents.NIGHT_VISION, false)) {
             // TODO: Can probably extract this for all of the toggles
             boolean disableNightVision = stack.getOrDefault(dev.willyelton.crystal.core.common.datacomponent.DataComponents.DISABLE_NIGHT_VISION, false);
             stack.set(dev.willyelton.crystal.core.common.datacomponent.DataComponents.DISABLE_NIGHT_VISION, !disableNightVision);

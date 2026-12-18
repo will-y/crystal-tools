@@ -1,6 +1,6 @@
 package dev.willyelton.crystal.tools.common.inventory.container;
 
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.inventory.container.EnergyLevelableContainerMenu;
 import dev.willyelton.crystal.core.common.inventory.container.slot.CrystalSlotItemHandler;
 import dev.willyelton.crystal.core.common.inventory.container.slot.NoInsertSlot;
@@ -33,7 +33,7 @@ public class CrystalQuarryContainerMenu extends EnergyLevelableContainerMenu imp
     private final int filterRows;
 
     public CrystalQuarryContainerMenu(int containerId, Level level, BlockPos pos, int filterRows, Inventory playerInventory, ContainerData data) {
-        super(ModRegistration.CRYSTAL_QUARRY_CONTAINER.get(), containerId, playerInventory, data);
+        super(Registration.CRYSTAL_QUARRY_CONTAINER.get(), containerId, playerInventory, data);
         blockEntity = (CrystalQuarryBlockEntity) level.getBlockEntity(pos);
         quarryInventorySlots = NonNullList.createWithCapacity(36);
         filterInventorySlots = NonNullList.createWithCapacity(36);
@@ -47,8 +47,8 @@ public class CrystalQuarryContainerMenu extends EnergyLevelableContainerMenu imp
         filterInventorySlots.forEach(s -> s.setActive(false));
 
         filterMenuContents = new FilterMenuContents<>(this, filterRows, true);
-        this.addSlotBox(blockEntity.getItemHandler(), 0, 8, 59, 9, SLOT_SIZE, 3, SLOT_SIZE, quarrySlots, NoInsertSlot::new);
-        this.addSlotBox(blockEntity.getFilterItemHandler(), 0, 8, 18, 9, SLOT_SIZE, filterRows, SLOT_SIZE, filterMenuContents.getFilterSlots(), FilterSlot::new);
+        this.addSlotBox(blockEntity.getItemHandler(), 0, 8, 59, 9, SLOT_SIZE, 3, SLOT_SIZE, quarrySlots, NoInsertSlot::new, Slot.Section.CONTAINER);
+        this.addSlotBox(blockEntity.getFilterItemHandler(), 0, 8, 18, 9, SLOT_SIZE, filterRows, SLOT_SIZE, filterMenuContents.getFilterSlots(), FilterSlot::new, Slot.Section.CONTAINER);
         filterMenuContents.toggleSlots(false);
     }
 

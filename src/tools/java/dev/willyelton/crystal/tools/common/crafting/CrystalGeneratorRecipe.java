@@ -1,7 +1,6 @@
 package dev.willyelton.crystal.tools.common.crafting;
 
-import dev.willyelton.crystal.tools.ModRegistration;
-import dev.willyelton.crystal.core.Registration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.datacomponent.DataComponents;
 import dev.willyelton.crystal.core.common.datacomponent.LevelableBlockEntityData;
 import dev.willyelton.crystal.tools.common.config.CrystalToolsConfig;
@@ -29,19 +28,19 @@ public class CrystalGeneratorRecipe extends CrystalToolsRecipe {
         if (input.width() != 3 || input.height() != 3) return false;
 
         return input.getItem(0, 0).is(Items.REDSTONE_BLOCK) &&
-                input.getItem(0, 1).is(Registration.CRYSTAL.get()) &&
+                input.getItem(0, 1).is(dev.willyelton.crystal.core.Registration.CRYSTAL.get()) &&
                 input.getItem(0, 2).is(Items.REDSTONE_BLOCK) &&
-                input.getItem(1, 0).is(Registration.CRYSTAL.get()) &&
-                input.getItem(1, 1).is(ModRegistration.CRYSTAL_FURNACE_ITEM.get()) &&
-                input.getItem(1, 2).is(Registration.CRYSTAL.get()) &&
+                input.getItem(1, 0).is(dev.willyelton.crystal.core.Registration.CRYSTAL.get()) &&
+                input.getItem(1, 1).is(Registration.CRYSTAL_FURNACE_ITEM.get()) &&
+                input.getItem(1, 2).is(dev.willyelton.crystal.core.Registration.CRYSTAL.get()) &&
                 input.getItem(2, 0).is(Items.REDSTONE_BLOCK) &&
-                input.getItem(2, 1).is(Registration.CRYSTAL.get()) &&
+                input.getItem(2, 1).is(dev.willyelton.crystal.core.Registration.CRYSTAL.get()) &&
                 input.getItem(2, 2).is(Items.REDSTONE_BLOCK);
     }
 
     @Override
     public ItemStack assemble(CraftingInput input) {
-        ItemStack result = new ItemStack(ModRegistration.CRYSTAL_GENERATOR_ITEM.get());
+        ItemStack result = new ItemStack(Registration.CRYSTAL_GENERATOR_ITEM.get());
 
         ItemStack furnaceItem = input.getItem(1, 1);
 
@@ -58,19 +57,19 @@ public class CrystalGeneratorRecipe extends CrystalToolsRecipe {
 
     @Override
     public RecipeSerializer<? extends CustomRecipe> getSerializer() {
-        return ModRegistration.CRYSTAL_GENERATOR_RECIPE.get();
+        return Registration.CRYSTAL_GENERATOR_RECIPE.get();
     }
 
     @Override
     public List<ItemStack> getInputs() {
-        return Stream.of(Items.REDSTONE_BLOCK, Registration.CRYSTAL.get(), Items.REDSTONE_BLOCK,
-                Registration.CRYSTAL.get(), ModRegistration.CRYSTAL_FURNACE_ITEM.get(), Registration.CRYSTAL.get(),
-                Items.REDSTONE_BLOCK, Registration.CRYSTAL.get(), Items.REDSTONE_BLOCK).map(ItemStack::new).toList();
+        return Stream.of(Items.REDSTONE_BLOCK, dev.willyelton.crystal.core.Registration.CRYSTAL.get(), Items.REDSTONE_BLOCK,
+                dev.willyelton.crystal.core.Registration.CRYSTAL.get(), Registration.CRYSTAL_FURNACE_ITEM.get(), dev.willyelton.crystal.core.Registration.CRYSTAL.get(),
+                Items.REDSTONE_BLOCK, dev.willyelton.crystal.core.Registration.CRYSTAL.get(), Items.REDSTONE_BLOCK).map(ItemStack::new).toList();
     }
 
     @Override
     public ItemStackTemplate getOutput() {
-        return new ItemStackTemplate(ModRegistration.CRYSTAL_GENERATOR_ITEM.get());
+        return new ItemStackTemplate(Registration.CRYSTAL_GENERATOR_ITEM.get());
     }
 
     @Override

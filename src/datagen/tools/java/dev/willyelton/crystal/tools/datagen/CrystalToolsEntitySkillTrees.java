@@ -3,7 +3,7 @@ package dev.willyelton.crystal.tools.datagen;
 import dev.willyelton.crystal.core.common.event.DatapackRegistryEvents;
 import dev.willyelton.crystal.core.common.skill.SkillData;
 import dev.willyelton.crystal.core.utils.constants.SkillTreeDescriptions;
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.tools.utils.constants.EntitySkills;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -88,7 +88,7 @@ public class CrystalToolsEntitySkillTrees {
                 .tier()
                     .entityDataNode(23, IMMORTALITY, desc.immortality(), EntitySkills.IMMORTALITY, 1)
                         .previousTierAndRequirements()
-                        .itemRequirement(ModRegistration.CRYSTAL_DOG_CAGE.get())
+                        .itemRequirement(Registration.CRYSTAL_DOG_CAGE.get())
                 .build();
     }
 }

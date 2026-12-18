@@ -1,13 +1,12 @@
 package dev.willyelton.crystal.tools.common.inventory;
 
-import dev.willyelton.crystal.tools.ModRegistration;
-import dev.willyelton.crystal.tools.common.components.DataComponents;
 import dev.willyelton.crystal.core.utils.TransferUtils;
+import dev.willyelton.crystal.tools.Registration;
+import dev.willyelton.crystal.tools.common.components.DataComponents;
 import it.unimi.dsi.fastutil.ints.Int2IntArrayMap;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
@@ -20,7 +19,7 @@ public class CrystalBackpackInventory extends ListComponentItemHandler {
 
     // TODO: Do I even need this constructor?
     public CrystalBackpackInventory(int size) {
-        super(ItemAccess.forStack(new ItemStack(ModRegistration.CRYSTAL_BACKPACK)), dev.willyelton.crystal.core.common.datacomponent.DataComponents.ITEM_INVENTORY.get(), size);
+        super(ItemAccess.forStack(new ItemStack(Registration.CRYSTAL_BACKPACK)), dev.willyelton.crystal.core.common.datacomponent.DataComponents.ITEM_INVENTORY.get(), size);
     }
 
     public CrystalBackpackInventory(ItemStack stack, ItemAccess access) {
@@ -36,9 +35,9 @@ public class CrystalBackpackInventory extends ListComponentItemHandler {
         return ItemUtil.insertItemReturnRemaining(this, stack, false, null);
     }
 
-    public void sort(Level level, SortType sortType) {
+    public void sort(SortType sortType) {
         List<ItemStack> stacks = getAllStacks();
-        stacks.sort(getComparator(level, sortType, stacks));
+        stacks.sort(getComparator(sortType, stacks));
 
         TransferUtils.clear(this);
 
@@ -55,11 +54,11 @@ public class CrystalBackpackInventory extends ListComponentItemHandler {
         return -1;
     }
 
-    private Comparator<ItemStack> getComparator(Level level, SortType type, List<ItemStack> stacks) {
+    private Comparator<ItemStack> getComparator(SortType type, List<ItemStack> stacks) {
         return switch (type) {
             case QUANTITY -> quantityComparator(stacks).thenComparing(idComparator());
             case NAME -> nameComparator().thenComparing(idComparator());
-            case MOD -> modComparator(level).thenComparing(idComparator());
+            case MOD -> modComparator().thenComparing(idComparator());
             case ID -> idComparator();
         };
     }
@@ -91,8 +90,8 @@ public class CrystalBackpackInventory extends ListComponentItemHandler {
         return Comparator.comparing(this::getItemName);
     }
 
-    private Comparator<ItemStack> modComparator(Level level) {
-        return Comparator.comparing(stack -> getItemMod(level, stack));
+    private Comparator<ItemStack> modComparator() {
+        return Comparator.comparing(this::getItemMod);
     }
 
     private Comparator<ItemStack> idComparator() {
@@ -107,8 +106,8 @@ public class CrystalBackpackInventory extends ListComponentItemHandler {
         return stack.getDisplayName().getString();
     }
 
-    private String getItemMod(Level level, ItemStack stack) {
-        return stack.getItem().getCreatorModId(level.registryAccess(), stack);
+    private String getItemMod(ItemStack stack) {
+        return stack.getItem().getCreatorModId(stack);
     }
 
     private int getItemId(ItemStack stack) {

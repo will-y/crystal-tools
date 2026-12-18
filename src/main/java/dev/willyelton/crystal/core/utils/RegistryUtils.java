@@ -26,16 +26,13 @@ public class RegistryUtils {
 
         if (skillDataOptional.isPresent()) {
             Registry<SkillData> skillDataRegistry = skillDataOptional.get();
-            ResourceKey<?> resourceKey = stack.typeHolder().getKey();
+            ResourceKey<?> resourceKey = stack.typeHolder().key();
 
-            if (resourceKey != null) {
-                Optional<Holder.Reference<SkillData>> dataOptional = skillDataRegistry.get(resourceKey.identifier());
+            Optional<Holder.Reference<SkillData>> dataOptional = skillDataRegistry.get(resourceKey.identifier());
 
-                if (dataOptional.isPresent()) {
-                    return dataOptional.get().value();
-                }
+            if (dataOptional.isPresent()) {
+                return dataOptional.get().value();
             }
-
         }
 
         return null;

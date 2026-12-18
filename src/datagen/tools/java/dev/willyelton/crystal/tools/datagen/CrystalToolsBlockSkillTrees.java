@@ -1,6 +1,6 @@
 package dev.willyelton.crystal.tools.datagen;
 
-import dev.willyelton.crystal.tools.ModRegistration;
+import dev.willyelton.crystal.tools.Registration;
 import dev.willyelton.crystal.core.common.event.DatapackRegistryEvents;
 import dev.willyelton.crystal.core.common.skill.SkillData;
 import dev.willyelton.crystal.core.utils.constants.BlockEntityIdentifiers;
@@ -54,11 +54,11 @@ public class CrystalToolsBlockSkillTrees {
 
     public void registerSkillTrees() {
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_BLOCKS,
-                ModRegistration.CRYSTAL_FURNACE.getId()), furnace());
+                Registration.CRYSTAL_FURNACE.getId()), furnace());
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_BLOCKS,
-                ModRegistration.CRYSTAL_QUARRY.getId()), quarry());
+                Registration.CRYSTAL_QUARRY.getId()), quarry());
         context.register(ResourceKey.create(DatapackRegistryEvents.SKILL_DATA_REGISTRY_KEY_BLOCKS,
-                ModRegistration.CRYSTAL_GENERATOR.getId()), generator());
+                Registration.CRYSTAL_GENERATOR.getId()), generator());
     }
 
     private SkillData furnace() {

@@ -15,7 +15,7 @@ public record QuarryMineBlockPayload(BlockPos quarryPos, BlockPos miningPos, Blo
     public static final StreamCodec<RegistryFriendlyByteBuf, QuarryMineBlockPayload> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, QuarryMineBlockPayload::quarryPos,
             BlockPos.STREAM_CODEC, QuarryMineBlockPayload::miningPos,
-            ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY), QuarryMineBlockPayload::state,
+            ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY::byId, Block.BLOCK_STATE_REGISTRY::getId), QuarryMineBlockPayload::state,
             QuarryMineBlockPayload::new);
 
     @Override
