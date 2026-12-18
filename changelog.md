@@ -1,4 +1,8 @@
 # Crystal Tools Change Log
+## 26.3.0.1
+- Fixes furnace fuel not going down
+- Fixes furnace fuel not giving crafting remainders
+
 ## 26.3.0.0
 - Fixes a crash with the Portable Generator
 - Multiple fixes with the Crystal Pedestal

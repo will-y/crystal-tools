@@ -39,6 +39,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.AirItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
@@ -82,11 +83,6 @@ public class CrystalFurnaceBlockEntity extends SideConfigBlockEntity implements 
         NBT_TAGS.addAll(LevelableBlockEntity.NBT_TAGS);
     }
 
-    // Config
-    private final int fuelEfficiencyAddedTicks;
-    private final int speedUpgradeSubtractTicks;
-    private final double expBoostPercentage;
-
     private final RecipeType<? extends AbstractCookingRecipe> recipeType = RecipeType.SMELTING;
 
     // Furnace related fields
@@ -115,9 +111,6 @@ public class CrystalFurnaceBlockEntity extends SideConfigBlockEntity implements 
     public CrystalFurnaceBlockEntity(BlockPos pos, BlockState state) {
         super(ModRegistration.CRYSTAL_FURNACE_BLOCK_ENTITY.get(), pos, state);
 
-        fuelEfficiencyAddedTicks = CrystalToolsConfig.FUEL_EFFICIENCY_ADDED_TICKS.get();
-        speedUpgradeSubtractTicks = CrystalToolsConfig.SPEED_UPGRADE_SUBTRACT_TICKS.get();
-        expBoostPercentage = CrystalToolsConfig.EXPERIENCE_BOOST_PERCENTAGE.get();
         fuelHandler = new VariableSizeItemStackHandler(MAX_FUEL_SLOTS, "FUEL", this::isFuel, this);
         inputHandler = new VariableSizeItemStackHandler(MAX_SLOTS, "INPUT", this::hasRecipe, this);
         outputHandler = new VariableSizeItemStackHandler(MAX_SLOTS, "OUTPUT", Predicates.alwaysFalse(), this);
@@ -449,14 +442,11 @@ public class CrystalFurnaceBlockEntity extends SideConfigBlockEntity implements 
 
                     if (this.isLit()) {
                         needChange = true;
-                        ItemStack craftingRemainder = fuelItemResource.toStack(fuelHandler.getCapacityAsInt(0, fuelItemResource));
-                        if (!craftingRemainder.isEmpty()) {
-                            fuelHandler.set(0, ItemResource.of(craftingRemainder), craftingRemainder.getCount());
-                        } else {
-                            TransferUtils.shrink(fuelHandler, 0, 1);
-                            if (fuelItemResource.isEmpty()) {
-                                this.fuelHandler.set(0, ItemResource.of(craftingRemainder), craftingRemainder.getCount());
-                            }
+                        ItemStack fuelItemStack = fuelItemResource.toStack(fuelHandler.getAmountAsInt(0));
+                        ItemStackTemplate craftingRemainder = fuelItemStack.getCraftingRemainder();
+                        TransferUtils.shrink(fuelHandler, 0, 1);
+                        if (fuelHandler.getAmountAsInt(0) == 0 && craftingRemainder != null) {
+                            this.fuelHandler.set(0, ItemResource.of(craftingRemainder), craftingRemainder.count());
                         }
 
                         this.balanceFuel();
@@ -561,13 +551,14 @@ public class CrystalFurnaceBlockEntity extends SideConfigBlockEntity implements 
         if (resource.isEmpty()) {
             return 0;
         } else {
-            return ResolvableInt.getFromItem(resource.toStack(), net.minecraft.core.component.DataComponents.COOKING_FUEL, CookingFuel::burnTime, this.getLootContext(level, resource.toStack()), 0);
+            return ResolvableInt.getFromItem(resource.toStack(), net.minecraft.core.component.DataComponents.COOKING_FUEL, CookingFuel::burnTime, this.getLootContext(level, resource.toStack()), 0)
+                    + this.fuelEfficiencyUpgrade * CrystalToolsConfig.FUEL_EFFICIENCY_ADDED_TICKS.get();
         }
     }
 
     private int getTotalCookTime(RecipeHolder<AbstractCookingRecipe> recipe, int slot) {
         if (!this.inputHandler.getResource(slot).isEmpty() && recipe != null) {
-            return Math.max(recipe.value().cookingTime() - (int) (this.speedUpgrade * speedUpgradeSubtractTicks), 1);
+            return Math.max(recipe.value().cookingTime() - (int) (this.speedUpgrade * CrystalToolsConfig.SPEED_UPGRADE_SUBTRACT_TICKS.get()), 1);
         }
 
         return 0;
@@ -578,7 +569,7 @@ public class CrystalFurnaceBlockEntity extends SideConfigBlockEntity implements 
     }
 
     public void popExp(ServerLevel level, Vec3 pos) {
-        int expAmount = (int) Math.ceil(this.expHeld * (1 + this.expModifier * expBoostPercentage));
+        int expAmount = (int) Math.ceil(this.expHeld * (1 + this.expModifier * CrystalToolsConfig.EXPERIENCE_BOOST_PERCENTAGE.get()));
         ExperienceOrb.award(level, pos, expAmount);
         this.expHeld = 0;
     }
