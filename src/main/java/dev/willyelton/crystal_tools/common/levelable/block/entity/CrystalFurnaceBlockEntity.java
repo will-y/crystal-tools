@@ -37,6 +37,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.AirItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -448,14 +449,11 @@ public class CrystalFurnaceBlockEntity extends SideConfigBlockEntity implements 
 
                     if (this.isLit()) {
                         needChange = true;
-                        ItemStack craftingRemainder = fuelItemResource.toStack(fuelHandler.getCapacityAsInt(0, fuelItemResource));
-                        if (!craftingRemainder.isEmpty()) {
-                            fuelHandler.set(0, ItemResource.of(craftingRemainder), craftingRemainder.getCount());
-                        } else {
-                            TransferUtils.shrink(fuelHandler, 0, 1);
-                            if (fuelItemResource.isEmpty()) {
-                                this.fuelHandler.set(0, ItemResource.of(craftingRemainder), craftingRemainder.getCount());
-                            }
+                        ItemStack fuelItemStack = fuelItemResource.toStack(fuelHandler.getAmountAsInt(0));
+                        ItemStackTemplate craftingRemainder = fuelItemStack.getCraftingRemainder();
+                        TransferUtils.shrink(fuelHandler, 0, 1);
+                        if (fuelHandler.getAmountAsInt(0) == 0 && craftingRemainder != null) {
+                            this.fuelHandler.set(0, ItemResource.of(craftingRemainder), craftingRemainder.count());
                         }
 
                         this.balanceFuel();

@@ -1,4 +1,8 @@
 # Crystal Tools Change Log
+## 26.1.1.3
+- Fixes furnace fuel not going down
+- Fixes furnace fuel not giving crafting remainders
+
 ## 26.1.1.2
 - Fixes not getting experience when taking items out of a crystal furnace
 - Fixes GUIs not having the transparent black backgrounds
