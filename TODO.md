@@ -146,7 +146,3 @@ Eventually
   - ^ Happens when eating, trying to create stack with size 2 somewhere?
 - Config translations
 - Move mode switching to core and have some sort of config?
-
-## 26.4 Porting
-- Can I remove BlockEntityUpgradeButton?
-- Furnace not consuming fuel items (check few past versions as well)

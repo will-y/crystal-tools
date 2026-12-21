@@ -1,4 +1,7 @@
 # Crystal Core Change Log
+## 26.4.1.0
+- Removes unused `BlockEntityUpgradeButton`
+
 ## 26.4.0.0
 - Updates to 26.4
 

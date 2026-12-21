@@ -1,4 +1,7 @@
 # Crystal Tools Change Log
+## 26.4.0.0
+- Updates Neoforge
+
 ## 26.4.0.0-beta2
 - Fixes furnace fuel efficiency not being applied
 - Fixes furnace fuel not going down
